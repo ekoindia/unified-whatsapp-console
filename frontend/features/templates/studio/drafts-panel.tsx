@@ -29,7 +29,10 @@ export function DraftsPanel({
 }) {
   if (drafts.length === 0) return null;
   return (
-    <Panel title="Templates you are writing" description="Drafts are not sent to Meta until you choose to send them.">
+    <Panel
+      title="Templates you are writing"
+      description="Drafts are not sent to Meta until you choose to send them."
+    >
       <ul className="divide-y">
         {drafts.map((d) => (
           <li key={d.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
@@ -51,12 +54,12 @@ export function DraftsPanel({
             </div>
             <div className="flex gap-2">
               <Button size="sm" variant="outline" onClick={() => onOpen(d)}>
-                {d.status === "draft" && canManage ? "Continue" : "View"}
-                {" "}<span className="sr-only">{d.name}</span>
+                {d.status === "draft" && canManage ? "Continue" : "View"}{" "}
+                <span className="sr-only">{d.name}</span>
               </Button>
               {d.status === "draft" && canManage ? (
                 <Button size="sm" variant="ghost" onClick={() => onDelete(d)}>
-                  Delete{" "}<span className="sr-only">{d.name}</span>
+                  Delete <span className="sr-only">{d.name}</span>
                 </Button>
               ) : null}
             </div>

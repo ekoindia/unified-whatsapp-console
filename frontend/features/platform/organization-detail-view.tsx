@@ -75,9 +75,7 @@ export function OrganizationDetail({
           items={[
             {
               label: "Status",
-              value: (
-                <StatusBadge tone={isActive ? "success" : "danger"}>{org.data.status}</StatusBadge>
-              ),
+              value: <StatusBadge tone={isActive ? "success" : "danger"}>{org.data.status}</StatusBadge>,
             },
             { label: "Time zone", value: org.data.timezone },
             { label: "Members", value: org.data.member_count },

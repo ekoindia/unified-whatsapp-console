@@ -162,7 +162,9 @@ describe("FailedMessagesView", () => {
     const second = screen.getByRole("article", { name: "Failed message to Bela" });
     expect(within(first).getByRole("button", { name: /Review retry/ })).toBeInTheDocument();
     expect(within(second).queryByRole("button", { name: /Review retry/ })).not.toBeInTheDocument();
-    expect(within(second).getByText(/Why no retry: This kind of failure is not safe to retry\./)).toBeInTheDocument();
+    expect(
+      within(second).getByText(/Why no retry: This kind of failure is not safe to retry\./),
+    ).toBeInTheDocument();
     expect(within(second).getByText("Outcome unclear")).toBeInTheDocument();
   });
 

@@ -31,7 +31,9 @@ function FailedJobsPanel() {
   const total = campaigns.length + contact_imports.length + exports.length;
 
   if (total === 0) {
-    return <p className="text-supporting p-6 text-center">No failed campaigns, imports or exports recently.</p>;
+    return (
+      <p className="text-supporting p-6 text-center">No failed campaigns, imports or exports recently.</p>
+    );
   }
 
   return (
@@ -102,7 +104,11 @@ function WebhookEventsPanel() {
       title="Webhook deliveries"
       description="Delivery and processing metadata only — message content is never shown here."
       actions={
-        <NativeSelect value={status} onChange={(e) => setStatus(e.target.value)} aria-label="Filter by status">
+        <NativeSelect
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
+          aria-label="Filter by status"
+        >
           <option value="">All statuses</option>
           <option value="failed">Failed (retrying)</option>
           <option value="dead">Dead</option>
@@ -113,7 +119,9 @@ function WebhookEventsPanel() {
       }
       bodyClassName="overflow-x-auto"
     >
-      {events.error ? <ErrorState error={events.error} onRetry={events.reload} inline className="m-4" /> : null}
+      {events.error ? (
+        <ErrorState error={events.error} onRetry={events.reload} inline className="m-4" />
+      ) : null}
       {replayError ? <p className="text-destructive px-4 pt-3 text-xs">{replayError}</p> : null}
       {!events.data ? (
         <div className="p-4">

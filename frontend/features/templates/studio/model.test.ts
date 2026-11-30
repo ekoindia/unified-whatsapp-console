@@ -1,6 +1,13 @@
 import { describe, expect, it } from "vitest";
 
-import { emptyContent, fieldIssues, newButton, nextVariableNumber, pruneExamples, variableKeys } from "./model";
+import {
+  emptyContent,
+  fieldIssues,
+  newButton,
+  nextVariableNumber,
+  pruneExamples,
+  variableKeys,
+} from "./model";
 
 describe("variableKeys / nextVariableNumber", () => {
   it("finds variables in order, once each", () => {

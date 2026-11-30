@@ -374,7 +374,10 @@ function TemplateDrawer({
                         templateService
                           .copyToDraft(id)
                           .then((draft) => {
-                            toast.success("Corrected copy created", "It is a draft. Nothing was sent to Meta.");
+                            toast.success(
+                              "Corrected copy created",
+                              "It is a draft. Nothing was sent to Meta.",
+                            );
                             onDraftCreated(draft);
                           })
                           .catch((cause) => toast.error("Couldn't copy it", toApiError(cause).message))

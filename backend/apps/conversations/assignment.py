@@ -97,6 +97,9 @@ def assign(
             kind=notifications.KIND_CONVERSATION_ASSIGNED,
             title="A conversation was assigned to you",
             body=conversation.last_message_preview or "",
-            data={"conversation_id": str(conversation.pk), "business_id": str(conversation.business_id)},
+            data={
+                "conversation_id": str(conversation.pk),
+                "business_id": str(conversation.business_id),
+            },
         )
     return conversation

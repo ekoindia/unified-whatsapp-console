@@ -14,7 +14,9 @@ urlpatterns = [
     path("failed-jobs/", api.PlatformFailedJobsView.as_view(), name="platform-failed-jobs"),
     path("backups/", api.BackupHistoryView.as_view(), name="platform-backups"),
     path(
-        "webhook-events/", api.PlatformWebhookEventListView.as_view(), name="platform-webhook-events"
+        "webhook-events/",
+        api.PlatformWebhookEventListView.as_view(),
+        name="platform-webhook-events",
     ),
     path(
         "webhook-events/<uuid:pk>/",

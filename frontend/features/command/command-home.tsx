@@ -417,8 +417,10 @@ export function CommandHome() {
     }
     if (!pending) return;
     transferredCommand.current = true;
-    setText(pending);
-    void execute(pending);
+    queueMicrotask(() => {
+      setText(pending);
+      void execute(pending);
+    });
   }, [execute]);
 
   // Move focus to the result so keyboard and screen-reader users land on it.

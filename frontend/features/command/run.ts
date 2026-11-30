@@ -165,7 +165,8 @@ async function recoverableFailures(cmd: ParsedCommand, ctx: CommandContext): Pro
   const notes = [
     "A retry is only offered when the message was certainly not sent. Open Failed messages to review the details and confirm; nothing is sent from here.",
   ];
-  if (f.total > f.shown) notes.push(`Showing the latest ${f.shown} of ${f.total}. Open Failed messages for the rest.`);
+  if (f.total > f.shown)
+    notes.push(`Showing the latest ${f.shown} of ${f.total}. Open Failed messages for the rest.`);
   return {
     kind: "answer",
     title: `Failed messages ${period}`,
@@ -436,7 +437,8 @@ async function connectionHealth(_cmd: ParsedCommand, ctx: CommandContext): Promi
   }
   const { problems, warnings } = countIssues(h);
   const issues = topIssues(h, 6);
-  const tone = (state: string): Tone => (state === "problem" ? "danger" : state === "warning" ? "warning" : "neutral");
+  const tone = (state: string): Tone =>
+    state === "problem" ? "danger" : state === "warning" ? "warning" : "neutral";
   return {
     kind: "answer",
     title: `WhatsApp health: ${OVERALL_LABEL[h.overall]}`,
@@ -486,7 +488,11 @@ async function setupStatus(_cmd: ParsedCommand, ctx: CommandContext): Promise<Co
     summary: s.summary,
     stats: [
       { label: "Steps done", value: `${done} of ${s.steps.length}` },
-      { label: "Needs fixing", value: count(s.steps.filter((x) => x.state === "failed").length), tone: s.overall === "blocked" ? "danger" : "neutral" },
+      {
+        label: "Needs fixing",
+        value: count(s.steps.filter((x) => x.state === "failed").length),
+        tone: s.overall === "blocked" ? "danger" : "neutral",
+      },
     ],
     rows: open.map((x) => ({
       id: x.id,
@@ -524,7 +530,8 @@ async function templateStudio(_cmd: ParsedCommand, ctx: CommandContext): Promise
     subtitle: d.status === "draft" ? "Draft: not sent to Meta" : d.guidance.explanation,
     badge: {
       text: d.status === "draft" ? "draft" : d.guidance.state,
-      tone: d.guidance.state === "rejected" ? "danger" : d.guidance.state === "approved" ? "success" : "neutral",
+      tone:
+        d.guidance.state === "rejected" ? "danger" : d.guidance.state === "approved" ? "success" : "neutral",
     },
     href: "/templates",
   }));
@@ -788,7 +795,8 @@ export async function runCommand(cmd: ParsedCommand, ctx: CommandContext): Promi
       return {
         kind: "done",
         title: "Let's set up your campaign",
-        summary: "Choose the message type first. You’ll review the audience and message before anything is sent.",
+        summary:
+          "Choose the message type first. You’ll review the audience and message before anything is sent.",
         navigateTo: cmd.href ?? "/campaigns?new=1",
       };
     case "search":

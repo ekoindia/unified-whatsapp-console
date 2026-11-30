@@ -51,19 +51,13 @@ function Issues({ issues, id }: { issues: StudioIssue[]; id: string }) {
 function Counter({ used, limit, label }: { used: number; limit: number; label: string }) {
   return (
     <span className={cn("text-caption", used > limit && "text-destructive font-medium")}>
-      {used} / {limit} characters{" "}<span className="sr-only">in the {label}</span>
+      {used} / {limit} characters <span className="sr-only">in the {label}</span>
     </span>
   );
 }
 
 /** Read-only view for a draft that has already been sent to Meta: only Meta's reported status matters now. */
-function SentView({
-  draft,
-  onChanged,
-}: {
-  draft: TemplateDraft;
-  onChanged: () => void;
-}) {
+function SentView({ draft, onChanged }: { draft: TemplateDraft; onChanged: () => void }) {
   const toast = useToast();
   const [checking, setChecking] = useState(false);
   async function check() {
@@ -86,7 +80,13 @@ function SentView({
       <GuidancePanel
         guidance={draft.guidance}
         action={
-          <LoadingButton size="sm" variant="outline" loading={checking} onClick={() => void check()} className="w-fit">
+          <LoadingButton
+            size="sm"
+            variant="outline"
+            loading={checking}
+            onClick={() => void check()}
+            className="w-fit"
+          >
             Check with Meta
           </LoadingButton>
         }
@@ -119,7 +119,9 @@ export function TemplateStudio({
   const [name, setName] = useState(initialDraft?.name ?? "");
   const [language, setLanguage] = useState(initialDraft?.language ?? "en_US");
   const [category, setCategory] = useState(initialDraft?.category ?? "");
-  const [format, setFormat] = useState<"POSITIONAL" | "NAMED">(initialDraft?.parameter_format ?? "POSITIONAL");
+  const [format, setFormat] = useState<"POSITIONAL" | "NAMED">(
+    initialDraft?.parameter_format ?? "POSITIONAL",
+  );
   const [content, setContent] = useState<StudioContent>(initialDraft?.content ?? emptyContent());
   const [checks, setChecks] = useState<StudioChecks | undefined>(initialDraft?.checks);
   const [components, setComponents] = useState<Record<string, unknown>[] | undefined>();
@@ -162,10 +164,18 @@ export function TemplateStudio({
   const exampleKeys = [...headerKeys, ...bodyKeys.filter((k) => !headerKeys.includes(k))];
 
   if (draft && draft.status !== "draft") {
-    return <SentView draft={draft} onChanged={() => {
-      onChanged();
-      templateStudioService.draft(draft.id).then(setDraft).catch(() => undefined);
-    }} />;
+    return (
+      <SentView
+        draft={draft}
+        onChanged={() => {
+          onChanged();
+          templateStudioService
+            .draft(draft.id)
+            .then(setDraft)
+            .catch(() => undefined);
+        }}
+      />
+    );
   }
 
   function patchContent(changes: Partial<StudioContent>) {
@@ -218,7 +228,11 @@ export function TemplateStudio({
       onChanged();
     } catch (cause) {
       setError(toApiError(cause).message);
-      if (draft) templateStudioService.draft(draft.id).then(setDraft).catch(() => undefined);
+      if (draft)
+        templateStudioService
+          .draft(draft.id)
+          .then(setDraft)
+          .catch(() => undefined);
     } finally {
       setSubmitting(false);
     }
@@ -318,7 +332,12 @@ export function TemplateStudio({
           {accounts.length > 1 ? (
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="studio-account">WhatsApp account</Label>
-              <NativeSelect id="studio-account" value={accountId} onChange={(e) => setAccountId(e.target.value)} disabled={Boolean(draft)}>
+              <NativeSelect
+                id="studio-account"
+                value={accountId}
+                onChange={(e) => setAccountId(e.target.value)}
+                disabled={Boolean(draft)}
+              >
                 {accounts.map((a) => (
                   <option key={a.id} value={a.id}>
                     {a.name || a.external_id}
@@ -402,10 +421,13 @@ export function TemplateStudio({
               ) : null}
             </div>
             <p id="studio-body-help" className="text-caption">
-              A variable is a part that changes for each person, written {"{{1}}"}, {"{{2}}"}… Do not start or end the
-              message with one.
+              A variable is a part that changes for each person, written {"{{1}}"}, {"{{2}}"}… Do not start or
+              end the message with one.
             </p>
-            <Issues id="studio-body-errors" issues={[...fieldIssues(errors, "body").filter((e) => !e.field.includes("."))]} />
+            <Issues
+              id="studio-body-errors"
+              issues={[...fieldIssues(errors, "body").filter((e) => !e.field.includes("."))]}
+            />
           </div>
 
           {exampleKeys.length ? (
@@ -420,7 +442,9 @@ export function TemplateStudio({
                   <Input
                     id={`example-${key}`}
                     value={content.examples[key] ?? ""}
-                    onChange={(e) => patchContent({ examples: { ...content.examples, [key]: e.target.value } })}
+                    onChange={(e) =>
+                      patchContent({ examples: { ...content.examples, [key]: e.target.value } })
+                    }
                   />
                   <Issues
                     id={`example-${key}-errors`}
@@ -453,7 +477,9 @@ export function TemplateStudio({
                     <NativeSelect
                       id={`button-type-${i}`}
                       value={b.type}
-                      onChange={(e) => setButton(i, { ...newButton(e.target.value as StudioButton["type"]), text: b.text })}
+                      onChange={(e) =>
+                        setButton(i, { ...newButton(e.target.value as StudioButton["type"]), text: b.text })
+                      }
                     >
                       {options.button_types.map((t) => (
                         <option key={t.value} value={t.value}>
@@ -474,14 +500,26 @@ export function TemplateStudio({
                 </div>
                 <div className="flex flex-col gap-1">
                   <Label htmlFor={`button-text-${i}`}>Button {i + 1} text</Label>
-                  <Input id={`button-text-${i}`} value={b.text} onChange={(e) => setButton(i, { text: e.target.value })} />
-                  <Counter used={b.text.length} limit={options.limits.button_text} label={`button ${i + 1}`} />
+                  <Input
+                    id={`button-text-${i}`}
+                    value={b.text}
+                    onChange={(e) => setButton(i, { text: e.target.value })}
+                  />
+                  <Counter
+                    used={b.text.length}
+                    limit={options.limits.button_text}
+                    label={`button ${i + 1}`}
+                  />
                 </div>
                 {b.type === "URL" ? (
                   <>
                     <div className="flex flex-col gap-1">
                       <Label htmlFor={`button-url-${i}`}>Web address</Label>
-                      <Input id={`button-url-${i}`} value={b.url ?? ""} onChange={(e) => setButton(i, { url: e.target.value })} />
+                      <Input
+                        id={`button-url-${i}`}
+                        value={b.url ?? ""}
+                        onChange={(e) => setButton(i, { url: e.target.value })}
+                      />
                     </div>
                     {(b.url ?? "").endsWith("{{1}}") ? (
                       <div className="flex flex-col gap-1">
@@ -530,7 +568,10 @@ export function TemplateStudio({
         <div className="flex flex-col gap-4">
           <div aria-live="polite">
             {errors.length ? (
-              <section aria-label="Things to fix" className="border-destructive/25 bg-danger-soft/60 rounded-md border px-3 py-2">
+              <section
+                aria-label="Things to fix"
+                className="border-destructive/25 bg-danger-soft/60 rounded-md border px-3 py-2"
+              >
                 <p className="text-sm font-medium">
                   {errors.length} thing{errors.length === 1 ? "" : "s"} to fix before this can go to Meta
                 </p>
@@ -541,7 +582,9 @@ export function TemplateStudio({
                 </ul>
               </section>
             ) : checks ? (
-              <p className="text-success text-sm font-medium">No problems found with Meta&apos;s documented rules.</p>
+              <p className="text-success text-sm font-medium">
+                No problems found with Meta&apos;s documented rules.
+              </p>
             ) : (
               <p className="text-supporting">Checking…</p>
             )}
@@ -561,13 +604,19 @@ export function TemplateStudio({
             <>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="studio-format">Variable style</Label>
-                <NativeSelect id="studio-format" value={format} onChange={(e) => setFormat(e.target.value as "POSITIONAL" | "NAMED")}>
+                <NativeSelect
+                  id="studio-format"
+                  value={format}
+                  onChange={(e) => setFormat(e.target.value as "POSITIONAL" | "NAMED")}
+                >
                   <option value="POSITIONAL">Numbered: {"{{1}}"}</option>
                   <option value="NAMED">Named: {"{{first_name}}"}</option>
                 </NativeSelect>
               </div>
               <details>
-                <summary className="text-supporting cursor-pointer text-sm">What would be sent to Meta</summary>
+                <summary className="text-supporting cursor-pointer text-sm">
+                  What would be sent to Meta
+                </summary>
                 <pre className="bg-muted mt-2 overflow-x-auto rounded-md p-3 text-xs">
                   {JSON.stringify(
                     { name, language, category, parameter_format: format, components },
@@ -595,10 +644,18 @@ export function TemplateStudio({
           <section aria-label="What happens next" className="rounded-md border px-3 py-3 text-sm">
             <p className="font-medium">What happens next</p>
             <ul className="text-supporting mt-1 list-disc pl-5">
-              <li>The template is sent to Meta for review. Meta usually decides within {options.limits.review_hours} hours.</li>
-              <li>It is NOT approved when you send it. You can only use it to send messages after Meta approves it.</li>
+              <li>
+                The template is sent to Meta for review. Meta usually decides within{" "}
+                {options.limits.review_hours} hours.
+              </li>
+              <li>
+                It is NOT approved when you send it. You can only use it to send messages after Meta approves
+                it.
+              </li>
               <li>Meta decides whether it is allowed. This console cannot predict or change the result.</li>
-              <li>After it is sent you cannot edit it here. If it is rejected, you can create a corrected copy.</li>
+              <li>
+                After it is sent you cannot edit it here. If it is rejected, you can create a corrected copy.
+              </li>
             </ul>
           </section>
           <label className="flex items-start gap-2 text-sm">
@@ -609,7 +666,9 @@ export function TemplateStudio({
               disabled={errors.length > 0}
               onChange={(e) => setConfirmed(e.target.checked)}
             />
-            <span>I understand this sends the template to Meta for review, and that it is not approved yet.</span>
+            <span>
+              I understand this sends the template to Meta for review, and that it is not approved yet.
+            </span>
           </label>
         </div>
       ) : null}

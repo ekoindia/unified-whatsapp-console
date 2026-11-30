@@ -29,7 +29,9 @@ urlpatterns = [
         onboarding_api.TestMessagePreviewView.as_view(),
         name="test-message-preview",
     ),
-    path("test-message/send/", onboarding_api.TestMessageSendView.as_view(), name="test-message-send"),
+    path(
+        "test-message/send/", onboarding_api.TestMessageSendView.as_view(), name="test-message-send"
+    ),
     path(
         "test-message/cancel/",
         onboarding_api.TestMessageCancelView.as_view(),

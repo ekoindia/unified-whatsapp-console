@@ -134,9 +134,7 @@ export function NumbersView() {
             title={`No WhatsApp Business Account connected to ${business.name}`}
             description="Connect a WhatsApp Business Account with Meta to start messaging — numbers are imported automatically once it's connected."
             action={
-              canManage ? (
-                <EmbeddedSignupButton businessId={business.id} onConnected={refresh} />
-              ) : undefined
+              canManage ? <EmbeddedSignupButton businessId={business.id} onConnected={refresh} /> : undefined
             }
           />
         </Panel>
@@ -277,46 +275,46 @@ export function NumbersView() {
       ) : null}
 
       {!isSimple ? (
-      <Panel
-        title="Account events"
-        description="Quality, messaging-limit, alert and account-update webhooks received from Meta."
-        actions={
-          <Button variant="ghost" size="xs" onClick={() => events.reload()}>
-            <RefreshCwIcon aria-hidden /> Refresh
-          </Button>
-        }
-      >
-        {events.error ? (
-          <ErrorState error={events.error} onRetry={events.reload} inline className="m-4" />
-        ) : null}
-        {!events.data && !events.error ? <TableSkeleton rows={3} columns={4} /> : null}
-        {events.data && events.data.results.length === 0 ? (
-          <EmptyState
-            compact
-            icon={ShieldCheckIcon}
-            title="No account events yet"
-            description="Meta has not sent any account-level notifications for this business."
-          />
-        ) : null}
-        {events.data && events.data.results.length ? (
-          <ul className="divide-y">
-            {events.data.results.map((e) => (
-              <li key={e.id} className="flex flex-wrap items-center gap-3 px-4 py-2.5 text-sm">
-                <StatusBadge
-                  tone={
-                    e.severity === "critical" ? "danger" : e.severity === "warning" ? "warning" : "neutral"
-                  }
-                >
-                  {e.severity}
-                </StatusBadge>
-                <span className="min-w-0 flex-1 truncate">{e.summary || e.event}</span>
-                <span className="text-caption font-mono">{e.field}</span>
-                <span className="text-caption">{when(e.occurred_at)}</span>
-              </li>
-            ))}
-          </ul>
-        ) : null}
-      </Panel>
+        <Panel
+          title="Account events"
+          description="Quality, messaging-limit, alert and account-update webhooks received from Meta."
+          actions={
+            <Button variant="ghost" size="xs" onClick={() => events.reload()}>
+              <RefreshCwIcon aria-hidden /> Refresh
+            </Button>
+          }
+        >
+          {events.error ? (
+            <ErrorState error={events.error} onRetry={events.reload} inline className="m-4" />
+          ) : null}
+          {!events.data && !events.error ? <TableSkeleton rows={3} columns={4} /> : null}
+          {events.data && events.data.results.length === 0 ? (
+            <EmptyState
+              compact
+              icon={ShieldCheckIcon}
+              title="No account events yet"
+              description="Meta has not sent any account-level notifications for this business."
+            />
+          ) : null}
+          {events.data && events.data.results.length ? (
+            <ul className="divide-y">
+              {events.data.results.map((e) => (
+                <li key={e.id} className="flex flex-wrap items-center gap-3 px-4 py-2.5 text-sm">
+                  <StatusBadge
+                    tone={
+                      e.severity === "critical" ? "danger" : e.severity === "warning" ? "warning" : "neutral"
+                    }
+                  >
+                    {e.severity}
+                  </StatusBadge>
+                  <span className="min-w-0 flex-1 truncate">{e.summary || e.event}</span>
+                  <span className="text-caption font-mono">{e.field}</span>
+                  <span className="text-caption">{when(e.occurred_at)}</span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </Panel>
       ) : null}
 
       <Sheet open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
@@ -344,26 +342,29 @@ export function NumbersView() {
                     ...(isSimple
                       ? []
                       : [
-                    {
-                      label: "Phone number ID",
-                      value: <span className="font-mono text-xs">{selected.external_id}</span>,
-                    },
-                    {
-                      label: "WABA",
-                      value: (
-                        <>
-                          {accountsById.get(selected.business_account_id)?.name ||
-                            selected.business_account_name ||
-                            "—"}
-                          <span className="text-caption block font-mono">
-                            {selected.business_account_external_id}
-                          </span>
-                        </>
-                      ),
-                    },
-                    { label: "Provider status", value: selected.provider_status || "—" },
-                    { label: "Name review", value: selected.name_status || "—" },
-                    { label: "Messaging limit", value: selected.messaging_limit_tier || "Not reported" },
+                          {
+                            label: "Phone number ID",
+                            value: <span className="font-mono text-xs">{selected.external_id}</span>,
+                          },
+                          {
+                            label: "WABA",
+                            value: (
+                              <>
+                                {accountsById.get(selected.business_account_id)?.name ||
+                                  selected.business_account_name ||
+                                  "—"}
+                                <span className="text-caption block font-mono">
+                                  {selected.business_account_external_id}
+                                </span>
+                              </>
+                            ),
+                          },
+                          { label: "Provider status", value: selected.provider_status || "—" },
+                          { label: "Name review", value: selected.name_status || "—" },
+                          {
+                            label: "Messaging limit",
+                            value: selected.messaging_limit_tier || "Not reported",
+                          },
                         ]),
                     { label: "Quality", value: selected.quality_rating || "Not reported" },
                     { label: "Last checked with Meta", value: when(selected.last_synced_at) },

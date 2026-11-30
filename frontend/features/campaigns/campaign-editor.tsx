@@ -47,10 +47,34 @@ const MEDIA_CHOICES: {
   icon: typeof ImageIcon;
   formats: string[];
 }[] = [
-  { value: "image", title: "Photo", description: "Send an image with your message", icon: ImageIcon, formats: ["IMAGE"] },
-  { value: "video", title: "Video", description: "Send a video with your message", icon: VideoIcon, formats: ["VIDEO"] },
-  { value: "document", title: "Document", description: "Share a PDF or other file", icon: FileTextIcon, formats: ["DOCUMENT"] },
-  { value: "text", title: "Text message", description: "Send a message without media", icon: MessageSquareTextIcon, formats: ["", "TEXT"] },
+  {
+    value: "image",
+    title: "Photo",
+    description: "Send an image with your message",
+    icon: ImageIcon,
+    formats: ["IMAGE"],
+  },
+  {
+    value: "video",
+    title: "Video",
+    description: "Send a video with your message",
+    icon: VideoIcon,
+    formats: ["VIDEO"],
+  },
+  {
+    value: "document",
+    title: "Document",
+    description: "Share a PDF or other file",
+    icon: FileTextIcon,
+    formats: ["DOCUMENT"],
+  },
+  {
+    value: "text",
+    title: "Text message",
+    description: "Send a message without media",
+    icon: MessageSquareTextIcon,
+    formats: ["", "TEXT"],
+  },
 ];
 
 function choiceForHeader(format: string | null | undefined): CampaignMediaChoice {
@@ -143,7 +167,8 @@ export function CampaignEditor({
   const detail = useApiQuery(() => templateService.get(templateId), [templateId], Boolean(templateId));
   const structure = detail.data?.id === templateId ? detail.data.structure : undefined;
   const specs = structure?.supported ? structure.parameters : [];
-  const selectedChoice = mediaChoice ?? (campaign ? choiceForHeader(structure?.supported ? structure.header_format : null) : null);
+  const selectedChoice =
+    mediaChoice ?? (campaign ? choiceForHeader(structure?.supported ? structure.header_format : null) : null);
   const matchingTemplates = (templates.data?.results ?? []).filter((template) =>
     selectedChoice
       ? MEDIA_CHOICES.find((choice) => choice.value === selectedChoice)?.formats.includes(
@@ -220,7 +245,9 @@ export function CampaignEditor({
       <Card>
         <CardHeader>
           <CardTitle className="text-sm">What would you like to send?</CardTitle>
-          <p className="text-muted-foreground text-xs">Choose first. We’ll show WhatsApp templates that match.</p>
+          <p className="text-muted-foreground text-xs">
+            Choose first. We’ll show WhatsApp templates that match.
+          </p>
         </CardHeader>
         <CardContent className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {MEDIA_CHOICES.map((choice) => {
@@ -291,7 +318,13 @@ export function CampaignEditor({
                 setMapping({});
               }}
             >
-              <option value="">{!selectedChoice ? "Choose photo, video, document or text first" : number ? "Choose a matching template…" : "Choose a number first"}</option>
+              <option value="">
+                {!selectedChoice
+                  ? "Choose photo, video, document or text first"
+                  : number
+                    ? "Choose a matching template…"
+                    : "Choose a number first"}
+              </option>
               {matchingTemplates.map((t) => (
                 <option key={t.id} value={t.id}>
                   {t.name} · {t.language} · {t.category}
@@ -306,7 +339,8 @@ export function CampaignEditor({
           ) : null}
           {number && selectedChoice && templates.data && matchingTemplates.length === 0 ? (
             <p className="text-muted-foreground text-xs md:col-span-3">
-              No approved {selectedChoice === "image" ? "photo" : selectedChoice} templates are synced for this number. Create and get a matching template approved, then sync it on the Templates page.
+              No approved {selectedChoice === "image" ? "photo" : selectedChoice} templates are synced for
+              this number. Create and get a matching template approved, then sync it on the Templates page.
             </p>
           ) : null}
         </CardContent>

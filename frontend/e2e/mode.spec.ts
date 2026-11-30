@@ -37,14 +37,7 @@ test.describe("simple and advanced mode", () => {
     await registerWithBusiness(page);
 
     // Simple: the everyday essentials only, in plain words.
-    for (const name of [
-      "Home",
-      "Inbox",
-      "Connect WhatsApp",
-      "Needs attention",
-      "People",
-      "Settings",
-    ]) {
+    for (const name of ["Home", "Inbox", "Connect WhatsApp", "Needs attention", "People", "Settings"]) {
       await expect(sidebar(page).getByRole("link", { name, exact: true })).toBeVisible();
     }
     await expect(sidebar(page).getByRole("link", { name: "Analytics" })).toHaveCount(0);

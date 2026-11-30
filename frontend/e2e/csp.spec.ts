@@ -28,7 +28,15 @@ test("no Content-Security-Policy violations across the authenticated app", async
   await page.getByRole("button", { name: "Create account" }).click();
   await expect(page).toHaveURL("/");
 
-  for (const path of ["/contacts", "/campaigns", "/numbers", "/analytics", "/templates", "/settings", "/inbox"]) {
+  for (const path of [
+    "/contacts",
+    "/campaigns",
+    "/numbers",
+    "/analytics",
+    "/templates",
+    "/settings",
+    "/inbox",
+  ]) {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
   }

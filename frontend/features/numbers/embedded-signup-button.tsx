@@ -129,7 +129,10 @@ export function EmbeddedSignupButton({
         code,
         state,
       });
-      toast.success("WhatsApp connecting", "Verifying and syncing numbers — this finishes in the background.");
+      toast.success(
+        "WhatsApp connecting",
+        "Verifying and syncing numbers — this finishes in the background.",
+      );
       onConnected();
     } catch (cause) {
       toast.error("Couldn't complete the connection", toApiError(cause).message);
@@ -145,10 +148,7 @@ export function EmbeddedSignupButton({
     pending.current = {};
     submitted.current = false;
     try {
-      const [config, FB] = await Promise.all([
-        whatsappService.embeddedSignupConfig(),
-        loadFacebookSdk(),
-      ]);
+      const [config, FB] = await Promise.all([whatsappService.embeddedSignupConfig(), loadFacebookSdk()]);
       if (!config.configured) {
         toast.error(
           "WhatsApp connection isn't configured yet",

@@ -29,7 +29,10 @@ async function registerWithBusiness(page: Page): Promise<void> {
 test.describe("failed message recovery with nothing failed", () => {
   test("is in the Simple navigation and shows an honest empty state", async ({ page }) => {
     await registerWithBusiness(page);
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Needs attention" }).click();
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Needs attention" })
+      .click();
     await expect(page).toHaveURL(/\/failed-messages/);
     await expect(page.getByRole("heading", { name: "Failed messages" })).toBeVisible();
     await expect(page.getByText("No failed messages", { exact: true })).toBeVisible();
@@ -38,7 +41,9 @@ test.describe("failed message recovery with nothing failed", () => {
 
   test("the command box answers from the same endpoint", async ({ page }) => {
     await registerWithBusiness(page);
-    await page.getByLabel("Ask a question or say what you want to do").fill("Which messages failed this week and can I retry them?");
+    await page
+      .getByLabel("Ask a question or say what you want to do")
+      .fill("Which messages failed this week and can I retry them?");
     await page.getByRole("button", { name: "Show me" }).click();
     await expect(page.getByRole("heading", { name: "No failed messages in the last 7 days" })).toBeVisible();
   });
@@ -46,9 +51,15 @@ test.describe("failed message recovery with nothing failed", () => {
   test("the API refuses a retry of a message that does not exist, and sends nothing", async ({ page }) => {
     await registerWithBusiness(page);
     const status = await page.evaluate(async () => {
-      const orgs = (await (await fetch("/api/v1/organizations/")).json()) as { organization: { id: string } }[];
+      const orgs = (await (await fetch("/api/v1/organizations/")).json()) as {
+        organization: { id: string };
+      }[];
       const headers = { "X-Organization-ID": orgs[0].organization.id, "Content-Type": "application/json" };
-      const csrf = document.cookie.split("; ").find((c) => c.startsWith("csrftoken="))?.split("=")[1] ?? "";
+      const csrf =
+        document.cookie
+          .split("; ")
+          .find((c) => c.startsWith("csrftoken="))
+          ?.split("=")[1] ?? "";
       const id = "00000000-0000-0000-0000-000000000000";
       const response = await fetch(`/api/v1/messages/${id}/retry/`, {
         method: "POST",

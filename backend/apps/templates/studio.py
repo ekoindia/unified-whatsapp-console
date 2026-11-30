@@ -222,9 +222,9 @@ def normalise_content(content: dict[str, Any] | None) -> dict[str, Any]:
     return {
         "header_text": _clean(content.get("header_text")),
         "body": _clean(content.get("body")),
-        "examples": {str(k): _clean(v) for k, v in examples.items()}
-        if isinstance(examples, dict)
-        else {},
+        "examples": (
+            {str(k): _clean(v) for k, v in examples.items()} if isinstance(examples, dict) else {}
+        ),
         "footer": _clean(content.get("footer")),
         "buttons": buttons,
     }
@@ -630,9 +630,9 @@ def hash_for(
         name=name,
         language=language,
         category=category,
-        parameter_format=parameter_format
-        if parameter_format in ("POSITIONAL", "NAMED")
-        else "POSITIONAL",
+        parameter_format=(
+            parameter_format if parameter_format in ("POSITIONAL", "NAMED") else "POSITIONAL"
+        ),
         components=validation.components,
     )
 

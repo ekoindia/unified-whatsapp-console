@@ -119,7 +119,10 @@ export function TestMessagePanel({
     let live = true;
     contactService
       .list({})
-      .then((page) => live && setContacts(page.results.filter((c) => c.opt_in_status === "opted_in" && c.phone_number)))
+      .then(
+        (page) =>
+          live && setContacts(page.results.filter((c) => c.opt_in_status === "opted_in" && c.phone_number)),
+      )
       .catch(() => live && setContacts([]));
     return () => {
       live = false;
@@ -134,7 +137,9 @@ export function TestMessagePanel({
     );
   }
   if (usable.length === 0) {
-    return <p className="text-supporting">Connect a number first. A test message needs a connected number.</p>;
+    return (
+      <p className="text-supporting">Connect a number first. A test message needs a connected number.</p>
+    );
   }
 
   async function preview() {
@@ -249,7 +254,7 @@ export function TestMessagePanel({
 
         {p.can_send && p.approval ? (
           <fieldset className="flex flex-col gap-3 rounded-md border px-3 py-3">
-          <legend className="px-1 text-sm font-medium">Ready to send?</legend>
+            <legend className="px-1 text-sm font-medium">Ready to send?</legend>
             <label className="flex items-start gap-2 text-sm">
               <input
                 type="checkbox"
@@ -262,7 +267,9 @@ export function TestMessagePanel({
                 {p.sender.display_phone_number}.
               </span>
             </label>
-            <p className="text-caption">This approval expires in {Math.round(p.approval.expires_in / 60)} minutes and works once.</p>
+            <p className="text-caption">
+              This approval expires in {Math.round(p.approval.expires_in / 60)} minutes and works once.
+            </p>
           </fieldset>
         ) : null}
         {error ? (
@@ -319,7 +326,7 @@ export function TestMessagePanel({
       {mode === "number" ? (
         <>
           <label className="flex flex-col gap-1 text-sm">
-              Phone number for your test (include country code)
+            Phone number for your test (include country code)
             <input
               className="bg-background h-9 rounded-md border px-2"
               value={phoneInput}
@@ -336,7 +343,8 @@ export function TestMessagePanel({
               onChange={(event) => setAttest(event.target.checked)}
             />
             <span>
-              This person has agreed to receive a test message. If this is your own number, you are that person.
+              This person has agreed to receive a test message. If this is your own number, you are that
+              person.
             </span>
           </label>
         </>
@@ -368,8 +376,12 @@ export function TestMessagePanel({
       ) : null}
       {mode === "number" ? (
         <details className="text-sm">
-          <summary className="text-primary w-fit cursor-pointer font-medium">Use an opted-in contact instead</summary>
-          <p className="text-caption mt-1">Only choose someone who has agreed to receive messages from you.</p>
+          <summary className="text-primary w-fit cursor-pointer font-medium">
+            Use an opted-in contact instead
+          </summary>
+          <p className="text-caption mt-1">
+            Only choose someone who has agreed to receive messages from you.
+          </p>
           <button
             type="button"
             className="text-primary mt-2 block font-medium hover:underline"
@@ -379,7 +391,11 @@ export function TestMessagePanel({
           </button>
         </details>
       ) : (
-        <button type="button" className="text-primary w-fit text-sm font-medium hover:underline" onClick={() => setMode("number")}>
+        <button
+          type="button"
+          className="text-primary w-fit text-sm font-medium hover:underline"
+          onClick={() => setMode("number")}
+        >
           Send to my phone number instead
         </button>
       )}

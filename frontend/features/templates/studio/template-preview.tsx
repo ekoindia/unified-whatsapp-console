@@ -5,10 +5,7 @@ export function TemplatePreview({ preview }: { preview: StudioChecks["preview"] 
   if (!preview) return null;
   const empty = !preview.body && !preview.header && !preview.footer;
   return (
-    <section
-      aria-label="Preview"
-      className="rounded-lg bg-[oklch(0.95_0.02_150)] p-4"
-    >
+    <section aria-label="Preview" className="rounded-lg bg-[oklch(0.95_0.02_150)] p-4">
       <p className="text-caption mb-2">Preview with your example values</p>
       <div className="bg-surface max-w-sm rounded-xl rounded-tl-sm p-3 text-sm shadow-xs">
         {empty ? (

@@ -73,10 +73,10 @@ export function ContactImportButton({ onImported }: { onImported: () => void }) 
   return (
     <Panel title="Import contacts" bodyClassName="flex flex-col gap-3 p-4" className="w-full">
       <p className="text-caption">
-        A CSV with a <code className="font-mono">phone_number</code> column (required). Optional
-        columns: <code className="font-mono">display_name</code>, <code className="font-mono">tags</code>{" "}
-        (comma-separated), <code className="font-mono">opt_in_status</code>. Any other column is stored
-        as a contact attribute.
+        A CSV with a <code className="font-mono">phone_number</code> column (required). Optional columns:{" "}
+        <code className="font-mono">display_name</code>, <code className="font-mono">tags</code>{" "}
+        (comma-separated), <code className="font-mono">opt_in_status</code>. Any other column is stored as a
+        contact attribute.
       </p>
       <div className="flex flex-wrap items-end gap-2">
         <div className="flex flex-col gap-1.5">
@@ -98,7 +98,11 @@ export function ContactImportButton({ onImported }: { onImported: () => void }) 
             onChange={(e) => setTagName(e.target.value)}
           />
         </div>
-        <LoadingButton loading={uploading || running} disabled={!file || uploading || running} onClick={() => void upload()}>
+        <LoadingButton
+          loading={uploading || running}
+          disabled={!file || uploading || running}
+          onClick={() => void upload()}
+        >
           {running ? "Processing…" : "Upload"}
         </LoadingButton>
         <Button

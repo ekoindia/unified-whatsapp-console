@@ -129,11 +129,7 @@ export function parseCommand(input: string): ParsedCommand {
       t,
     )
   ) {
-    const media = /\b(video)\b/.test(t)
-      ? "video"
-      : /\b(photo|picture|image)\b/.test(t)
-        ? "image"
-        : undefined;
+    const media = /\b(video)\b/.test(t) ? "video" : /\b(photo|picture|image)\b/.test(t) ? "image" : undefined;
     return make("create_campaign", text, t, {
       href: `/campaigns?new=1${media ? `&media=${media}` : ""}`,
     });

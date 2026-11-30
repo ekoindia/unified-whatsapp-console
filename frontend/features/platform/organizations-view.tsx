@@ -24,9 +24,7 @@ export function OrganizationsView() {
     const rows = orgs.data ?? [];
     const needle = q.trim().toLowerCase();
     if (!needle) return rows;
-    return rows.filter(
-      (o) => o.name.toLowerCase().includes(needle) || o.slug.toLowerCase().includes(needle),
-    );
+    return rows.filter((o) => o.name.toLowerCase().includes(needle) || o.slug.toLowerCase().includes(needle));
   }, [orgs.data, q]);
 
   if (mode.kind === "detail") {

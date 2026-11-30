@@ -87,9 +87,7 @@ function RetryDialog({
       <DialogContent className="sm:max-w-md">
         <DialogHeader>
           <DialogTitle>Retry this message?</DialogTitle>
-          <DialogDescription>
-            Check the details below. Nothing is sent until you confirm.
-          </DialogDescription>
+          <DialogDescription>Check the details below. Nothing is sent until you confirm.</DialogDescription>
         </DialogHeader>
 
         {!detail && !error ? (
@@ -194,8 +192,8 @@ function FailureCard({
                   rel="noopener noreferrer"
                   className="text-primary inline-flex items-center gap-1 text-sm font-medium hover:underline"
                 >
-                  {link.label} <ExternalLinkIcon aria-hidden className="size-3.5" />
-                  {" "}<span className="sr-only">(opens in a new tab)</span>
+                  {link.label} <ExternalLinkIcon aria-hidden className="size-3.5" />{" "}
+                  <span className="sr-only">(opens in a new tab)</span>
                 </a>
               </li>
             ))}
@@ -215,19 +213,19 @@ function FailureCard({
         <div className="flex flex-wrap items-center gap-3">
           {r.can_retry && canSend ? (
             <Button size="sm" variant="outline" onClick={() => onRetry(row)}>
-              <RotateCcwIcon aria-hidden /> Review retry
-              {" "}<span className="sr-only">for {name}</span>
+              <RotateCcwIcon aria-hidden /> Review retry <span className="sr-only">for {name}</span>
             </Button>
           ) : null}
           {r.can_retry && !canSend ? (
-            <span className="text-caption">You don&apos;t have permission to send, so you can&apos;t retry.</span>
+            <span className="text-caption">
+              You don&apos;t have permission to send, so you can&apos;t retry.
+            </span>
           ) : null}
           {!r.can_retry && !r.retried_as && r.blockers.length ? (
             <span className="text-caption">Why no retry: {r.blockers[0].message}</span>
           ) : null}
           <Link href="/inbox" className="text-primary text-sm hover:underline">
-            Open inbox
-            {" "}<span className="sr-only">to check the conversation with {name}</span>
+            Open inbox <span className="sr-only">to check the conversation with {name}</span>
           </Link>
         </div>
       </article>

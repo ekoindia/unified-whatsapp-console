@@ -6,7 +6,9 @@ import type { Business, PhoneNumber } from "@/types/api";
 import { OnboardingChecklist } from "./onboarding-checklist";
 
 const setup = vi.fn();
-vi.mock("@/services/whatsapp", () => ({ whatsappService: { setup: (...args: unknown[]) => setup(...args) } }));
+vi.mock("@/services/whatsapp", () => ({
+  whatsappService: { setup: (...args: unknown[]) => setup(...args) },
+}));
 
 let sessionState: {
   business: Business | null;
@@ -66,7 +68,11 @@ describe("OnboardingChecklist", () => {
     const biz = business();
     sessionState = { business: biz, businesses: [biz], hasPermission: () => true, loading: false };
     render(<OnboardingChecklist numbers={[numberRow()]} />);
-    await waitFor(() => expect(screen.getByText("Send a test message to your phone. You’ll review it before sending.")).toBeInTheDocument());
+    await waitFor(() =>
+      expect(
+        screen.getByText("Send a test message to your phone. You’ll review it before sending."),
+      ).toBeInTheDocument(),
+    );
     expect(screen.getByText("2 of 3 steps complete. We’ll take you one step at a time.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Continue setup/ })).toBeInTheDocument();
   });

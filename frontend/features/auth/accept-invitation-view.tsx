@@ -30,7 +30,9 @@ export function AcceptInvitationView({ id, token }: { id: string; token: string 
     invitationService
       .preview(id)
       .then(setPreview)
-      .catch((cause) => setPreviewError(cause instanceof ApiError ? cause : new ApiError(0, "CLIENT_ERROR", String(cause))));
+      .catch((cause) =>
+        setPreviewError(cause instanceof ApiError ? cause : new ApiError(0, "CLIENT_ERROR", String(cause))),
+      );
     authService
       .me()
       .then(setMe)
@@ -61,7 +63,13 @@ export function AcceptInvitationView({ id, token }: { id: string; token: string 
     return (
       <Centered>
         <ErrorState
-          error={new ApiError(400, "MISSING_TOKEN", "This link is missing its access token — copy the full link exactly as it was shared with you.")}
+          error={
+            new ApiError(
+              400,
+              "MISSING_TOKEN",
+              "This link is missing its access token — copy the full link exactly as it was shared with you.",
+            )
+          }
         />
       </Centered>
     );
@@ -87,13 +95,15 @@ export function AcceptInvitationView({ id, token }: { id: string; token: string 
     return (
       <Centered>
         <ErrorState
-          error={new ApiError(
-            403,
-            "INVITATION_INVALID",
-            preview.status === "accepted"
-              ? "This invitation has already been accepted."
-              : "This invitation has been revoked.",
-          )}
+          error={
+            new ApiError(
+              403,
+              "INVITATION_INVALID",
+              preview.status === "accepted"
+                ? "This invitation has already been accepted."
+                : "This invitation has been revoked.",
+            )
+          }
         />
       </Centered>
     );
@@ -133,7 +143,10 @@ export function AcceptInvitationView({ id, token }: { id: string; token: string 
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="full-name">Your name</Label>
                 <div className="relative">
-                  <UserIcon aria-hidden className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+                  <UserIcon
+                    aria-hidden
+                    className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+                  />
                   <Input
                     id="full-name"
                     autoComplete="name"
@@ -147,14 +160,20 @@ export function AcceptInvitationView({ id, token }: { id: string; token: string 
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="invite-email">Email</Label>
                 <div className="relative">
-                  <MailIcon aria-hidden className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+                  <MailIcon
+                    aria-hidden
+                    className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+                  />
                   <Input id="invite-email" value={preview.email} disabled className="h-10 pl-9" />
                 </div>
               </div>
               <div className="flex flex-col gap-1.5">
                 <Label htmlFor="password">Choose a password</Label>
                 <div className="relative">
-                  <LockIcon aria-hidden className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2" />
+                  <LockIcon
+                    aria-hidden
+                    className="text-muted-foreground pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2"
+                  />
                   <Input
                     id="password"
                     type={showPassword ? "text" : "password"}
@@ -171,7 +190,11 @@ export function AcceptInvitationView({ id, token }: { id: string; token: string 
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     className="text-muted-foreground hover:text-foreground absolute top-1/2 right-2 -translate-y-1/2 rounded p-1 outline-none"
                   >
-                    {showPassword ? <EyeOffIcon aria-hidden className="size-4" /> : <EyeIcon aria-hidden className="size-4" />}
+                    {showPassword ? (
+                      <EyeOffIcon aria-hidden className="size-4" />
+                    ) : (
+                      <EyeIcon aria-hidden className="size-4" />
+                    )}
                   </button>
                 </div>
               </div>

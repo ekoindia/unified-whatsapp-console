@@ -69,14 +69,22 @@ export function UserMenu() {
               <SlidersHorizontalIcon aria-hidden className="mr-1 inline size-3.5" />
               How much to show
             </DropdownMenuLabel>
-            <DropdownMenuItem onClick={() => setMode("simple")} aria-checked={mode === "simple"} role="menuitemradio">
+            <DropdownMenuItem
+              onClick={() => setMode("simple")}
+              aria-checked={mode === "simple"}
+              role="menuitemradio"
+            >
               <span className="flex-1">
                 Simple
                 <span className="text-caption block">The everyday essentials</span>
               </span>
               {mode === "simple" ? <CheckIcon aria-label="Selected" className="text-primary" /> : null}
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setMode("advanced")} aria-checked={mode === "advanced"} role="menuitemradio">
+            <DropdownMenuItem
+              onClick={() => setMode("advanced")}
+              aria-checked={mode === "advanced"}
+              role="menuitemradio"
+            >
               <span className="flex-1">
                 Advanced
                 <span className="text-caption block">Every page and setting</span>

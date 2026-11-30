@@ -41,8 +41,7 @@ export const templateService = {
   ) => api.get<CursorPage<MessageTemplate>>("/api/v1/templates/", { query: { ...query, page_size: 100 } }),
   get: (id: string) => api.get<MessageTemplateDetail>(`/api/v1/templates/${id}/`),
   sync: () => api.post<{ status: string; accounts: number }>("/api/v1/templates/sync/"),
-  create: (input: CreateTemplateInput) =>
-    api.post<MessageTemplateDetail>("/api/v1/templates/create/", input),
+  create: (input: CreateTemplateInput) => api.post<MessageTemplateDetail>("/api/v1/templates/create/", input),
   /** Plain-language guidance for a template's status (what Meta reported, and whether it is confirmed). */
   guidance: (id: string) => api.get<TemplateGuidance>(`/api/v1/templates/${id}/guidance/`),
   /** A corrected copy of a rejected template as a new local draft. Sends nothing. */

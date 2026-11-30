@@ -329,15 +329,15 @@ function ContactDrawer({ id, canEditNotes }: { id: string; canEditNotes: boolean
             <h3 className="text-section-title mb-1">Erase personal data</h3>
             {c.erased_at ? (
               <p className="text-supporting">
-                Erased on {new Date(c.erased_at).toLocaleString()}. Their name, phone number,
-                attributes, notes and message text have been permanently cleared.
+                Erased on {new Date(c.erased_at).toLocaleString()}. Their name, phone number, attributes,
+                notes and message text have been permanently cleared.
               </p>
             ) : (
               <>
                 <p className="text-supporting mb-2">
-                  Permanently clears this contact&rsquo;s name, phone number, attributes, notes and
-                  message text (a GDPR-style erasure request). The record itself is kept for
-                  billing/audit history. This cannot be undone.
+                  Permanently clears this contact&rsquo;s name, phone number, attributes, notes and message
+                  text (a GDPR-style erasure request). The record itself is kept for billing/audit history.
+                  This cannot be undone.
                 </p>
                 {eraseError ? <ErrorState error={eraseError} inline className="mb-2" /> : null}
                 <LoadingButton variant="destructive" size="sm" loading={erasing} onClick={() => void erase()}>

@@ -320,9 +320,9 @@ class PlatformFailedJobsView(APIView):
         campaigns = Campaign.objects.filter(status=Campaign.Status.FAILED).order_by("-updated_at")[
             : self.LIMIT
         ]
-        imports = ContactImportJob.objects.filter(
-            status=ContactImportJob.Status.FAILED
-        ).order_by("-updated_at")[: self.LIMIT]
+        imports = ContactImportJob.objects.filter(status=ContactImportJob.Status.FAILED).order_by(
+            "-updated_at"
+        )[: self.LIMIT]
         exports = ExportJob.objects.filter(status=ExportJob.Status.FAILED).order_by("-updated_at")[
             : self.LIMIT
         ]

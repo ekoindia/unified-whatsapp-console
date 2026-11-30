@@ -28,7 +28,9 @@ pytestmark = pytest.mark.django_db(transaction=True)
 def _state(api: Any, business: Any) -> str:
     """The one-time value the browser gets before opening Meta's dialog."""
     response = api.post(
-        "/api/v1/whatsapp/embedded-signup/session/", {"business_id": str(business.pk)}, format="json"
+        "/api/v1/whatsapp/embedded-signup/session/",
+        {"business_id": str(business.pk)},
+        format="json",
     )
     assert response.status_code == 200, response.content
     return response.json()["state"]

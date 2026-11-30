@@ -21,9 +21,7 @@ async function registerAndCreateBusiness(page: Page, label: string): Promise<str
   await page.goto("/settings");
   await page.getByLabel("New business name").fill(unique(`${label}-biz`));
   const [response] = await Promise.all([
-    page.waitForResponse(
-      (r) => r.url().includes("/api/v1/businesses/") && r.request().method() === "POST",
-    ),
+    page.waitForResponse((r) => r.url().includes("/api/v1/businesses/") && r.request().method() === "POST"),
     page.getByRole("button", { name: "Create business" }).click(),
   ]);
   const body = await response.json();

@@ -60,7 +60,12 @@ export interface MessageProgress {
 export function describeTestStatus(status: string, error = ""): MessageProgress {
   switch (status) {
     case "queued":
-      return { label: "Waiting to be sent", tone: "info", text: "Queued. Nothing has reached WhatsApp yet.", final: false };
+      return {
+        label: "Waiting to be sent",
+        tone: "info",
+        text: "Queued. Nothing has reached WhatsApp yet.",
+        final: false,
+      };
     case "sending":
       return { label: "Sending", tone: "info", text: "Being handed to WhatsApp.", final: false };
     case "accepted":
@@ -78,9 +83,19 @@ export function describeTestStatus(status: string, error = ""): MessageProgress 
         final: false,
       };
     case "delivered":
-      return { label: "Delivered", tone: "success", text: "WhatsApp reports the message was delivered.", final: true };
+      return {
+        label: "Delivered",
+        tone: "success",
+        text: "WhatsApp reports the message was delivered.",
+        final: true,
+      };
     case "read":
-      return { label: "Delivered and read", tone: "success", text: "WhatsApp reports the message was read.", final: true };
+      return {
+        label: "Delivered and read",
+        tone: "success",
+        text: "WhatsApp reports the message was read.",
+        final: true,
+      };
     case "failed":
       return {
         label: "Failed",

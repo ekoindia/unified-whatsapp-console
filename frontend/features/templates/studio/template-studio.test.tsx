@@ -31,7 +31,12 @@ vi.mock("@/services/templates", () => ({
 
 const OPTIONS: StudioOptions = {
   categories: [
-    { value: "UTILITY", label: "Update about something the customer did", when: "Order updates.", supported: true },
+    {
+      value: "UTILITY",
+      label: "Update about something the customer did",
+      when: "Order updates.",
+      supported: true,
+    },
     { value: "MARKETING", label: "Promotion or offer", when: "Sales.", supported: true },
     {
       value: "AUTHENTICATION",
@@ -75,9 +80,21 @@ const ACCOUNT = { id: "a1", name: "Kiosk WABA", external_id: "123" } as never;
 const checks = (over: Record<string, unknown> = {}) => ({
   ok: true,
   errors: [],
-  warnings: [{ code: "meta_review", field: "review", message: "Meta reviews every template, usually within 24 hours." }],
+  warnings: [
+    {
+      code: "meta_review",
+      field: "review",
+      message: "Meta reviews every template, usually within 24 hours.",
+    },
+  ],
   counts: { body: { used: 40, limit: 1024 } },
-  preview: { header: "", body: "Hi Asha, your order ORD-1 has shipped.", footer: "", buttons: [], variables: ["1", "2"] },
+  preview: {
+    header: "",
+    body: "Hi Asha, your order ORD-1 has shipped.",
+    footer: "",
+    buttons: [],
+    variables: ["1", "2"],
+  },
   components: [{ type: "BODY", text: "Hi {{1}}, your order {{2}} has shipped." }],
   ...over,
 });
@@ -103,7 +120,13 @@ const draftOf = (over: Partial<TemplateDraft> = {}): TemplateDraft => ({
   language: "en_US",
   category: "UTILITY",
   parameter_format: "POSITIONAL",
-  content: { header_text: "", body: "Hi {{1}}, your order {{2}} has shipped.", examples: { "1": "Asha", "2": "ORD-1" }, footer: "", buttons: [] },
+  content: {
+    header_text: "",
+    body: "Hi {{1}}, your order {{2}} has shipped.",
+    examples: { "1": "Asha", "2": "ORD-1" },
+    footer: "",
+    buttons: [],
+  },
   status: "draft",
   status_label: "Draft",
   template_id: null,
@@ -112,7 +135,13 @@ const draftOf = (over: Partial<TemplateDraft> = {}): TemplateDraft => ({
   last_error: "",
   last_error_code: "",
   updated_at: "2026-10-12T10:00:00Z",
-  checks: { ok: true, errors: [], warnings: [], counts: {}, preview: { header: "", body: "", footer: "", buttons: [], variables: [] } },
+  checks: {
+    ok: true,
+    errors: [],
+    warnings: [],
+    counts: {},
+    preview: { header: "", body: "", footer: "", buttons: [], variables: [] },
+  },
   content_hash: "hash-1",
   can_submit: true,
   guidance: guidance(),
@@ -172,7 +201,16 @@ describe("TemplateStudio: guided steps", () => {
 
   it("normalises the name as the person types and shows the server's rule messages", async () => {
     validate.mockResolvedValue(
-      checks({ ok: false, errors: [{ code: "name_taken", field: "name", message: "This account already has a template with this name." }] }),
+      checks({
+        ok: false,
+        errors: [
+          {
+            code: "name_taken",
+            field: "name",
+            message: "This account already has a template with this name.",
+          },
+        ],
+      }),
     );
     renderStudio();
     fireEvent.click(screen.getByRole("radio", { name: /Update about something/ }));
@@ -200,7 +238,9 @@ describe("TemplateStudio: guided steps", () => {
 
   it("shows live character counters and sends the examples with the checks", async () => {
     await toWriteStep();
-    fireEvent.change(screen.getByLabelText("Your message"), { target: { value: "Hello there {{1}} welcome" } });
+    fireEvent.change(screen.getByLabelText("Your message"), {
+      target: { value: "Hello there {{1}} welcome" },
+    });
     fireEvent.change(screen.getByLabelText("Example for {{1}}"), { target: { value: "Asha" } });
     expect(screen.getByText(/25 \/ 1024 characters/)).toBeInTheDocument();
     await waitFor(() =>
@@ -212,7 +252,9 @@ describe("TemplateStudio: guided steps", () => {
         }),
       ),
     );
-    expect(await screen.findByRole("region", { name: "Preview" })).toHaveTextContent("Hi Asha, your order ORD-1 has shipped.");
+    expect(await screen.findByRole("region", { name: "Preview" })).toHaveTextContent(
+      "Hi Asha, your order ORD-1 has shipped.",
+    );
   });
 
   it("stale example values for removed variables are not sent", async () => {
@@ -222,7 +264,9 @@ describe("TemplateStudio: guided steps", () => {
     fireEvent.change(screen.getByLabelText("Example for {{1}}"), { target: { value: "Asha" } });
     fireEvent.change(body, { target: { value: "Hi there welcome" } });
     await waitFor(() =>
-      expect(validate).toHaveBeenLastCalledWith(expect.objectContaining({ content: expect.objectContaining({ examples: {} }) })),
+      expect(validate).toHaveBeenLastCalledWith(
+        expect.objectContaining({ content: expect.objectContaining({ examples: {} }) }),
+      ),
     );
   });
 
@@ -230,7 +274,13 @@ describe("TemplateStudio: guided steps", () => {
     validate.mockResolvedValue(
       checks({
         ok: false,
-        errors: [{ code: "variable_at_edge", field: "body", message: "A message cannot start or end with a variable." }],
+        errors: [
+          {
+            code: "variable_at_edge",
+            field: "body",
+            message: "A message cannot start or end with a variable.",
+          },
+        ],
       }),
     );
     await toWriteStep();
@@ -279,7 +329,11 @@ describe("TemplateStudio: explicit confirmation before anything goes to Meta", (
         status: "submitted",
         content_hash: "reviewed-hash",
         note: "Sent to Meta. This is NOT an approval.",
-        guidance: guidance({ state: "pending", meta_status: "PENDING", explanation: "Meta is reviewing this template." }),
+        guidance: guidance({
+          state: "pending",
+          meta_status: "PENDING",
+          explanation: "Meta is reviewing this template.",
+        }),
       }),
     );
     await toReview();
@@ -289,7 +343,10 @@ describe("TemplateStudio: explicit confirmation before anything goes to Meta", (
     await waitFor(() => expect(submit).toHaveBeenCalledTimes(1));
     expect(submit).toHaveBeenCalledWith("d1", "reviewed-hash");
     expect(updateDraft.mock.invocationCallOrder[0]).toBeLessThan(submit.mock.invocationCallOrder[0]);
-    expect(toast.info).toHaveBeenCalledWith("Sent to Meta for review", expect.stringContaining("NOT an approval"));
+    expect(toast.info).toHaveBeenCalledWith(
+      "Sent to Meta for review",
+      expect.stringContaining("NOT an approval"),
+    );
     expect(toast.success).not.toHaveBeenCalled();
     // The studio now shows only what Meta reported: pending, not yet confirmed.
     expect(await screen.findByText("In review at Meta")).toBeInTheDocument();
@@ -299,7 +356,9 @@ describe("TemplateStudio: explicit confirmation before anything goes to Meta", (
 
   it("a refusal from the server (Meta rejected the request) is shown and nothing is claimed", async () => {
     updateDraft.mockResolvedValue(draftOf());
-    submit.mockRejectedValue(new ApiError(502, "TEMPLATE_SUBMIT_FAILED", "Meta did not accept the template: Invalid parameter"));
+    submit.mockRejectedValue(
+      new ApiError(502, "TEMPLATE_SUBMIT_FAILED", "Meta did not accept the template: Invalid parameter"),
+    );
     getDraft.mockResolvedValue(draftOf({ last_error: "Invalid parameter" }));
     await toReview();
     fireEvent.click(screen.getByLabelText(/I understand this sends the template to Meta/));
@@ -311,7 +370,9 @@ describe("TemplateStudio: explicit confirmation before anything goes to Meta", (
 
   it("a stale-content refusal (409) is shown so the person can review again", async () => {
     updateDraft.mockResolvedValue(draftOf());
-    submit.mockRejectedValue(new ApiError(409, "DRAFT_CONFLICT", "This template changed since you reviewed it."));
+    submit.mockRejectedValue(
+      new ApiError(409, "DRAFT_CONFLICT", "This template changed since you reviewed it."),
+    );
     getDraft.mockResolvedValue(draftOf());
     await toReview();
     fireEvent.click(screen.getByLabelText(/I understand this sends the template to Meta/));
@@ -343,7 +404,10 @@ describe("a draft that was already sent", () => {
     renderStudio({
       initialDraft: draftOf({
         status: "submitted",
-        guidance: guidance({ state: "submitted", explanation: "The console sent this to Meta, but Meta has not reported a status yet." }),
+        guidance: guidance({
+          state: "submitted",
+          explanation: "The console sent this to Meta, but Meta has not reported a status yet.",
+        }),
       }),
     });
     expect(screen.getByText("Sent to Meta")).toBeInTheDocument();
@@ -362,7 +426,7 @@ describe("a draft that was already sent", () => {
         guidance: guidance({
           state: "submitted",
           explanation: "The console is not sure Meta received this template: the request did not finish.",
-          next_step: "Use \"Check with Meta\". It cannot be submitted again until that is settled.",
+          next_step: 'Use "Check with Meta". It cannot be submitted again until that is settled.',
         }),
       }),
     });
@@ -380,9 +444,18 @@ describe("GuidancePanel", () => {
           meta_status: "REJECTED",
           verified_by_meta: true,
           explanation: "Meta rejected this template, so it cannot be sent.",
-          reason: { code: "INVALID_FORMAT", meaning: "Meta says the template is formatted wrongly.", how_to_fix: "Check every {{variable}}." },
+          reason: {
+            code: "INVALID_FORMAT",
+            meaning: "Meta says the template is formatted wrongly.",
+            how_to_fix: "Check every {{variable}}.",
+          },
           can_fix_as_new: true,
-          links: [{ label: "Open WhatsApp Manager (Meta)", url: "https://business.facebook.com/latest/whatsapp_manager" }],
+          links: [
+            {
+              label: "Open WhatsApp Manager (Meta)",
+              url: "https://business.facebook.com/latest/whatsapp_manager",
+            },
+          ],
         })}
         action={<button>Create a corrected copy</button>}
       />,
@@ -400,7 +473,12 @@ describe("GuidancePanel", () => {
   it("an approved status that Meta has not confirmed yet is labelled as such", () => {
     render(
       <GuidancePanel
-        guidance={guidance({ state: "approved", meta_status: "APPROVED", verified_by_meta: false, explanation: "Meta approved this template." })}
+        guidance={guidance({
+          state: "approved",
+          meta_status: "APPROVED",
+          verified_by_meta: false,
+          explanation: "Meta approved this template.",
+        })}
       />,
     );
     expect(screen.getByText("Not yet confirmed by Meta")).toBeInTheDocument();
@@ -409,7 +487,11 @@ describe("GuidancePanel", () => {
   it("an unrecognised status is shown verbatim", () => {
     render(
       <GuidancePanel
-        guidance={guidance({ state: "unknown", meta_status: "SOMETHING_NEW", explanation: "Meta reported a status this console does not recognise." })}
+        guidance={guidance({
+          state: "unknown",
+          meta_status: "SOMETHING_NEW",
+          explanation: "Meta reported a status this console does not recognise.",
+        })}
       />,
     );
     expect(screen.getByText("Status unclear")).toBeInTheDocument();
@@ -428,7 +510,12 @@ describe("DraftsPanel", () => {
         onDelete={onDelete}
         drafts={[
           draftOf({ id: "d1", name: "first_one" }),
-          draftOf({ id: "d2", name: "second_one", status: "submitted", guidance: guidance({ state: "pending" }) }),
+          draftOf({
+            id: "d2",
+            name: "second_one",
+            status: "submitted",
+            guidance: guidance({ state: "pending" }),
+          }),
         ]}
       />,
     );

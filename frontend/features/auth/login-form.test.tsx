@@ -86,7 +86,9 @@ describe("LoginForm", () => {
 
     it("shows a wrong-code error and stays on the step", async () => {
       replace.mockClear();
-      verifyMfa.mockRejectedValueOnce(new ApiError(401, "INVALID_MFA_CODE", "That verification code is incorrect."));
+      verifyMfa.mockRejectedValueOnce(
+        new ApiError(401, "INVALID_MFA_CODE", "That verification code is incorrect."),
+      );
       await reachSecondStep();
       fireEvent.change(screen.getByLabelText("Authentication code"), { target: { value: "000000" } });
       fireEvent.click(screen.getByRole("button", { name: "Verify and sign in" }));
@@ -96,7 +98,9 @@ describe("LoginForm", () => {
     });
 
     it("returns to the password step when the attempt expired", async () => {
-      verifyMfa.mockRejectedValueOnce(new ApiError(401, "MFA_SESSION_EXPIRED", "Your sign-in attempt expired."));
+      verifyMfa.mockRejectedValueOnce(
+        new ApiError(401, "MFA_SESSION_EXPIRED", "Your sign-in attempt expired."),
+      );
       await reachSecondStep();
       fireEvent.change(screen.getByLabelText("Authentication code"), { target: { value: "000000" } });
       fireEvent.click(screen.getByRole("button", { name: "Verify and sign in" }));

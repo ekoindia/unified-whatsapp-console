@@ -27,7 +27,8 @@ describe("describeTestStatus: never overstates", () => {
     expect(describeTestStatus("read").tone).toBe("success");
   });
   it("only delivered, read and failed are final", () => {
-    for (const s of ["queued", "sending", "accepted", "sent"]) expect(describeTestStatus(s).final).toBe(false);
+    for (const s of ["queued", "sending", "accepted", "sent"])
+      expect(describeTestStatus(s).final).toBe(false);
     for (const s of ["delivered", "read", "failed"]) expect(describeTestStatus(s).final).toBe(true);
   });
   it("shows the reason a message failed", () => {

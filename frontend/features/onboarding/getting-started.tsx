@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  ArrowRightIcon,
-  Building2Icon,
-  MessageCircleIcon,
-  SmartphoneIcon,
-} from "lucide-react";
+import { ArrowRightIcon, Building2Icon, MessageCircleIcon, SmartphoneIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -19,7 +14,11 @@ import { useSession } from "@/stores/session-context";
 
 const NEXT_STEPS = [
   { icon: Building2Icon, title: "Name your workspace", detail: "Give this WhatsApp team a name." },
-  { icon: SmartphoneIcon, title: "Connect WhatsApp", detail: "Sign in to Meta and choose your business number." },
+  {
+    icon: SmartphoneIcon,
+    title: "Connect WhatsApp",
+    detail: "Sign in to Meta and choose your business number.",
+  },
   {
     icon: MessageCircleIcon,
     title: "Send your first test message",
@@ -58,8 +57,8 @@ export function GettingStarted() {
         <p className="text-primary mb-2 text-sm font-semibold">WELCOME · STEP 1 OF 3</p>
         <h1 className="text-page-title text-3xl sm:text-4xl">Let&apos;s send your first WhatsApp message.</h1>
         <p className="text-muted-foreground mt-3 max-w-xl text-base leading-7">
-          Just three steps. We&apos;ll guide you through each one, and you can pause and come back whenever you
-          like.
+          Just three steps. We&apos;ll guide you through each one, and you can pause and come back whenever
+          you like.
         </p>
       </div>
 

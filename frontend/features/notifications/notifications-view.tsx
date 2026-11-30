@@ -71,7 +71,7 @@ function NotificationList() {
     >
       {page.error ? <ErrorState error={page.error} onRetry={page.reload} inline className="m-4" /> : null}
       {page.loading && !page.data ? (
-        <div className="flex justify-center p-8 text-sm text-muted-foreground">Loading…</div>
+        <div className="text-muted-foreground flex justify-center p-8 text-sm">Loading…</div>
       ) : null}
       {page.data && rows.length === 0 ? (
         <EmptyState
@@ -93,11 +93,15 @@ function NotificationList() {
                 >
                   <span
                     aria-hidden
-                    className={read ? "mt-1.5 size-1.5 shrink-0 rounded-full" : "bg-primary mt-1.5 size-1.5 shrink-0 rounded-full"}
+                    className={
+                      read
+                        ? "mt-1.5 size-1.5 shrink-0 rounded-full"
+                        : "bg-primary mt-1.5 size-1.5 shrink-0 rounded-full"
+                    }
                   />
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                      <span className={read ? "text-sm text-muted-foreground" : "text-sm font-medium"}>
+                      <span className={read ? "text-muted-foreground text-sm" : "text-sm font-medium"}>
                         {n.title}
                       </span>
                       <span className="text-caption shrink-0">{new Date(n.created_at).toLocaleString()}</span>

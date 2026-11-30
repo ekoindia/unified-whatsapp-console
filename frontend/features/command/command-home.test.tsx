@@ -153,7 +153,9 @@ function renderHome() {
 }
 
 function ask(text: string) {
-  fireEvent.change(screen.getByLabelText("Ask a question or say what you want to do"), { target: { value: text } });
+  fireEvent.change(screen.getByLabelText("Ask a question or say what you want to do"), {
+    target: { value: text },
+  });
   fireEvent.click(screen.getByRole("button", { name: /Show me/ }));
 }
 
@@ -221,7 +223,9 @@ describe("CommandHome", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("You do not have permission.");
     recoveryFailures.mockResolvedValueOnce({ total: 0, shown: 0, kinds: {}, results: [] });
     fireEvent.click(screen.getByRole("button", { name: /retry|try again/i }));
-    expect(await screen.findByRole("heading", { name: "No failed messages in the last 24 hours" })).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { name: "No failed messages in the last 24 hours" }),
+    ).toBeInTheDocument();
     expect(recoveryFailures).toHaveBeenCalledTimes(2);
   });
 
@@ -248,10 +252,15 @@ describe("CommandHome", () => {
       });
       renderHome();
       ask("I want to create a new template");
-      expect(await screen.findByRole("heading", { name: "Write a template in the Template Studio" })).toBeInTheDocument();
+      expect(
+        await screen.findByRole("heading", { name: "Write a template in the Template Studio" }),
+      ).toBeInTheDocument();
       expect(screen.getByText("Draft: not sent to Meta")).toBeInTheDocument();
       expect(screen.getByText("Meta is reviewing this template.")).toBeInTheDocument();
-      expect(screen.getByRole("link", { name: "Open the Template Studio" })).toHaveAttribute("href", "/templates?new=1");
+      expect(screen.getByRole("link", { name: "Open the Template Studio" })).toHaveAttribute(
+        "href",
+        "/templates?new=1",
+      );
       expect(screen.getByText(/not approved until Meta says so/)).toBeInTheDocument();
     });
 
@@ -259,7 +268,9 @@ describe("CommandHome", () => {
       permissions.delete("templates.manage");
       renderHome();
       ask("create a template");
-      expect(await screen.findByRole("heading", { name: "You don't have access to that" })).toBeInTheDocument();
+      expect(
+        await screen.findByRole("heading", { name: "You don't have access to that" }),
+      ).toBeInTheDocument();
       expect(studioDrafts).not.toHaveBeenCalled();
     });
   });
@@ -282,11 +293,16 @@ describe("CommandHome", () => {
       setupFn.mockResolvedValue({
         overall: "in_progress",
         summary: "Next: a test message that really arrives.",
-        steps: [step("connection", "verified"), step("test_message", "pending", { next_step: "Preview a test message." })],
+        steps: [
+          step("connection", "verified"),
+          step("test_message", "pending", { next_step: "Preview a test message." }),
+        ],
       });
       renderHome();
       ask("Is my WhatsApp set up and ready?");
-      expect(await screen.findByRole("heading", { name: "WhatsApp setup isn't finished" })).toBeInTheDocument();
+      expect(
+        await screen.findByRole("heading", { name: "WhatsApp setup isn't finished" }),
+      ).toBeInTheDocument();
       expect(screen.getByText("Title test_message")).toBeInTheDocument();
       expect(screen.queryByText("Title connection")).not.toBeInTheDocument();
       expect(screen.getByRole("link", { name: "Open Set up WhatsApp" })).toHaveAttribute("href", "/setup");
@@ -307,7 +323,9 @@ describe("CommandHome", () => {
       permissions.add("messages.send");
       renderHome();
       ask("I want to send a test message");
-      expect(await screen.findByRole("heading", { name: "Send a test message from the Set up page" })).toBeInTheDocument();
+      expect(
+        await screen.findByRole("heading", { name: "Send a test message from the Set up page" }),
+      ).toBeInTheDocument();
       expect(screen.getByText(/Nothing is sent from this box/)).toBeInTheDocument();
       expect(setupFn).not.toHaveBeenCalled();
     });
@@ -316,7 +334,9 @@ describe("CommandHome", () => {
       permissions.delete("numbers.view");
       renderHome();
       ask("set up whatsapp");
-      expect(await screen.findByRole("heading", { name: "You don't have access to that" })).toBeInTheDocument();
+      expect(
+        await screen.findByRole("heading", { name: "You don't have access to that" }),
+      ).toBeInTheDocument();
       expect(setupFn).not.toHaveBeenCalled();
     });
   });
@@ -371,12 +391,17 @@ describe("CommandHome", () => {
       });
       renderHome();
       ask("Find messages that failed this week");
-      expect(await screen.findByRole("heading", { name: "Failed messages in the last 7 days" })).toBeInTheDocument();
+      expect(
+        await screen.findByRole("heading", { name: "Failed messages in the last 7 days" }),
+      ).toBeInTheDocument();
       expect(recoveryFailures).toHaveBeenCalledWith({ days: 7, limit: 5 });
       expect(screen.getByText(/Rate limit: Retry it now\./)).toBeInTheDocument();
       expect(screen.getByText(/Invalid recipient: Check the contact's number\./)).toBeInTheDocument();
       expect(screen.getAllByText("Safe to retry").length).toBeGreaterThan(0);
-      expect(screen.getByRole("link", { name: "Open failed messages" })).toHaveAttribute("href", "/failed-messages");
+      expect(screen.getByRole("link", { name: "Open failed messages" })).toHaveAttribute(
+        "href",
+        "/failed-messages",
+      );
       expect(recoveryRetry).not.toHaveBeenCalled();
       expect(failures).not.toHaveBeenCalled();
     });
@@ -386,7 +411,9 @@ describe("CommandHome", () => {
       failures.mockResolvedValue({ total: 0, groups: [], recent: [] });
       renderHome();
       ask("failed messages this week");
-      expect(await screen.findByRole("heading", { name: "No failed messages in the last 7 days" })).toBeInTheDocument();
+      expect(
+        await screen.findByRole("heading", { name: "No failed messages in the last 7 days" }),
+      ).toBeInTheDocument();
       expect(recoveryFailures).not.toHaveBeenCalled();
     });
   });

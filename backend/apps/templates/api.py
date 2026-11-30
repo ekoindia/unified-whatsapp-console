@@ -151,7 +151,9 @@ class TemplateCreateSerializer(serializers.Serializer):
     business_account_id = serializers.UUIDField()
     name = serializers.RegexField(
         r"^[a-z0-9_]{1,512}$",
-        error_messages={"invalid": "Template names may only contain lowercase letters, numbers and underscores."},
+        error_messages={
+            "invalid": "Template names may only contain lowercase letters, numbers and underscores."
+        },
     )
     language = serializers.CharField(max_length=10)
     category = serializers.ChoiceField(choices=["MARKETING", "UTILITY", "AUTHENTICATION"])

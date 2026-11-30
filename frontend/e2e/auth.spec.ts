@@ -18,7 +18,9 @@ test.describe("registration and login", () => {
 
     // Registration logs the user in and redirects to the console.
     await expect(page).toHaveURL("/");
-    await expect(page.getByRole("heading", { name: /let's send your first WhatsApp message/i })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /let's send your first WhatsApp message/i }),
+    ).toBeVisible();
     // A brand-new organization has no business yet — the onboarding
     // checklist (not an indefinite loading skeleton) should be visible.
     await expect(page.getByRole("heading", { name: "Name your workspace" })).toBeVisible();
@@ -31,7 +33,9 @@ test.describe("registration and login", () => {
     await page.getByRole("textbox", { name: /password/i }).fill(password);
     await page.getByRole("button", { name: "Sign in", exact: true }).click();
     await expect(page).toHaveURL("/");
-    await expect(page.getByRole("heading", { name: /let's send your first WhatsApp message/i })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: /let's send your first WhatsApp message/i }),
+    ).toBeVisible();
   });
 
   test("an unregistered email is rejected on login with a visible error", async ({ page }) => {

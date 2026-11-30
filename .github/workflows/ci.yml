@@ -78,6 +78,7 @@ jobs:
           POSTGRES_DB=whatsapp_platform
           POSTGRES_USER=whatsapp_platform
           POSTGRES_PASSWORD=ci-only-not-a-real-secret
+          DATABASE_URL=postgres://whatsapp_platform:ci-only-not-a-real-secret@postgres:5432/whatsapp_platform
           DJANGO_SECRET_KEY=ci-only-not-a-real-secret-ci-only-not-a-real-secret
           DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
           DJANGO_CSRF_TRUSTED_ORIGINS=http://localhost:8080

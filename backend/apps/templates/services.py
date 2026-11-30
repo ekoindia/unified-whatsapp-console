@@ -93,7 +93,9 @@ def create_template(
     try:
         info = provider_for(account).create_template(account_ref(account), spec)
     except ProviderError as exc:
-        raise TemplateCreateError(exc.message, details={"provider_code": exc.provider_code}) from exc
+        raise TemplateCreateError(
+            exc.message, details={"provider_code": exc.provider_code}
+        ) from exc
     template = upsert_template(account, info)
     audit(
         actions.TEMPLATE_CREATED,

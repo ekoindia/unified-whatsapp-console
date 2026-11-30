@@ -15,8 +15,7 @@ import type {
  * design (see docs/productization/tenant-isolation.md). */
 export const platformService = {
   organizations: {
-    list: () =>
-      api.get<PlatformOrganization[]>("/api/v1/platform/organizations/", { unscoped: true }),
+    list: () => api.get<PlatformOrganization[]>("/api/v1/platform/organizations/", { unscoped: true }),
     get: (id: string) =>
       api.get<PlatformOrganization>(`/api/v1/platform/organizations/${id}/`, { unscoped: true }),
     setStatus: (id: string, status: "active" | "suspended") =>

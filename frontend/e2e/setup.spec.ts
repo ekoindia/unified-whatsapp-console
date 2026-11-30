@@ -29,13 +29,18 @@ async function registerWithBusiness(page: Page): Promise<void> {
 test.describe("whatsapp setup with nothing connected", () => {
   test("is in the Simple navigation and shows honest, unverified steps", async ({ page }) => {
     await registerWithBusiness(page);
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Connect WhatsApp" }).click();
+    await page
+      .getByRole("navigation", { name: "Main" })
+      .getByRole("link", { name: "Connect WhatsApp" })
+      .click();
     await expect(page).toHaveURL(/\/setup/);
     await expect(
       page.getByRole("main").getByRole("heading", { name: "Connect your WhatsApp", exact: true }),
     ).toBeVisible();
     await expect(page.getByText(/checks complete/)).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Connect your WhatsApp account", exact: true })).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Connect your WhatsApp account", exact: true }),
+    ).toBeVisible();
     // No step claims to be done, and nothing says "Ready".
     await expect(page.getByText("Done", { exact: true })).toHaveCount(0);
     await expect(page.getByText("Ready", { exact: true })).toHaveCount(0);
@@ -46,8 +51,12 @@ test.describe("whatsapp setup with nothing connected", () => {
   test("the API reports not_started and no step is verified", async ({ page }) => {
     await registerWithBusiness(page);
     const body = await page.evaluate(async () => {
-      const orgs = (await (await fetch("/api/v1/organizations/")).json()) as { organization: { id: string } }[];
-      const r = await fetch("/api/v1/whatsapp/setup/", { headers: { "X-Organization-ID": orgs[0].organization.id } });
+      const orgs = (await (await fetch("/api/v1/organizations/")).json()) as {
+        organization: { id: string };
+      }[];
+      const r = await fetch("/api/v1/whatsapp/setup/", {
+        headers: { "X-Organization-ID": orgs[0].organization.id },
+      });
       return { status: r.status, json: await r.json() };
     });
     expect(body.status).toBe(200);
@@ -63,8 +72,14 @@ test.describe("whatsapp setup with nothing connected", () => {
   test("the real send endpoint refuses a forged approval and sends nothing", async ({ page }) => {
     await registerWithBusiness(page);
     const status = await page.evaluate(async () => {
-      const orgs = (await (await fetch("/api/v1/organizations/")).json()) as { organization: { id: string } }[];
-      const csrf = document.cookie.split("; ").find((c) => c.startsWith("csrftoken="))?.split("=")[1] ?? "";
+      const orgs = (await (await fetch("/api/v1/organizations/")).json()) as {
+        organization: { id: string };
+      }[];
+      const csrf =
+        document.cookie
+          .split("; ")
+          .find((c) => c.startsWith("csrftoken="))
+          ?.split("=")[1] ?? "";
       const r = await fetch("/api/v1/whatsapp/test-message/send/", {
         method: "POST",
         headers: {
@@ -83,8 +98,12 @@ test.describe("whatsapp setup with nothing connected", () => {
     await registerWithBusiness(page);
     await page.getByLabel("Ask a question or say what you want to do").fill("I want to send a test message");
     await page.getByRole("button", { name: "Show me" }).click();
-    await expect(page.getByRole("heading", { name: "Send a test message from the Set up page" })).toBeVisible();
-    await page.getByLabel("Ask a question or say what you want to do").fill("Is my WhatsApp set up and ready?");
+    await expect(
+      page.getByRole("heading", { name: "Send a test message from the Set up page" }),
+    ).toBeVisible();
+    await page
+      .getByLabel("Ask a question or say what you want to do")
+      .fill("Is my WhatsApp set up and ready?");
     await page.getByRole("button", { name: "Show me" }).click();
     await expect(page.getByRole("heading", { name: "WhatsApp isn't set up yet" })).toBeVisible();
   });

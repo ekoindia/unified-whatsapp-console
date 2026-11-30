@@ -35,18 +35,21 @@ export function CampaignsView() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { active, business, hasPermission } = useSession();
-  const [mode, setMode] = useState<Mode>({ kind: "list" });
   const wantsNew = searchParams.get("new") === "1";
   const requestedMedia = searchParams.get("media");
+  const allowed: CampaignMediaChoice[] = ["image", "video", "document", "text"];
+  const initialMediaChoice = allowed.includes(requestedMedia as CampaignMediaChoice)
+    ? (requestedMedia as CampaignMediaChoice)
+    : null;
+  const [mode, setMode] = useState<Mode>(() =>
+    wantsNew && hasPermission("campaigns.manage")
+      ? { kind: "edit", campaign: null, initialMediaChoice }
+      : { kind: "list" },
+  );
   useEffect(() => {
     if (!wantsNew || !hasPermission("campaigns.manage")) return;
-    const allowed: CampaignMediaChoice[] = ["image", "video", "document", "text"];
-    const initialMediaChoice = allowed.includes(requestedMedia as CampaignMediaChoice)
-      ? (requestedMedia as CampaignMediaChoice)
-      : null;
-    setMode({ kind: "edit", campaign: null, initialMediaChoice });
     router.replace("/campaigns", { scroll: false });
-  }, [hasPermission, requestedMedia, router, wantsNew]);
+  }, [hasPermission, router, wantsNew]);
   const [status, setStatus] = useState("");
   const [live, setLive] = useState<
     Record<string, { status: Campaign["status"]; progress: CampaignProgress }>

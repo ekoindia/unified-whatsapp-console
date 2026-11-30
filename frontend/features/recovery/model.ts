@@ -39,7 +39,11 @@ export interface AttemptView {
 export function describeAttempt(attempt: RetryAttempt): AttemptView {
   switch (attempt.status) {
     case "queued":
-      return { label: "Waiting to be sent", tone: "info", text: "The retry is queued. Nothing has reached WhatsApp yet." };
+      return {
+        label: "Waiting to be sent",
+        tone: "info",
+        text: "The retry is queued. Nothing has reached WhatsApp yet.",
+      };
     case "sending":
       return { label: "Sending", tone: "info", text: "The retry is being handed to WhatsApp." };
     case "accepted":

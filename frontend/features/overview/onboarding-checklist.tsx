@@ -94,7 +94,10 @@ export function OnboardingChecklist({ numbers }: { numbers: PhoneNumber[] | unde
                 </span>
               </span>
               {isNext ? (
-                <Link href={step.href} className="text-primary shrink-0 text-sm font-semibold hover:underline">
+                <Link
+                  href={step.href}
+                  className="text-primary shrink-0 text-sm font-semibold hover:underline"
+                >
                   {step.cta} →
                 </Link>
               ) : null}
@@ -107,7 +110,10 @@ export function OnboardingChecklist({ numbers }: { numbers: PhoneNumber[] | unde
           <Link href="/contacts" className="text-primary text-sm font-semibold hover:underline">
             Add a customer
           </Link>
-          <Link href="/campaigns?new=1" className="text-primary inline-flex items-center gap-1 text-sm font-semibold hover:underline">
+          <Link
+            href="/campaigns?new=1"
+            className="text-primary inline-flex items-center gap-1 text-sm font-semibold hover:underline"
+          >
             Create a campaign <ArrowRightIcon aria-hidden className="size-4" />
           </Link>
         </div>

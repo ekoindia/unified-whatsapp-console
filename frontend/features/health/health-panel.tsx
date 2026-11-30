@@ -112,10 +112,7 @@ function when(value: string | null): string {
  * number reports a later "last checked" time. The UI says "updated" only when
  * that really happened; otherwise it says it is still waiting.
  */
-function useRefreshFromMeta(
-  health: ConnectionHealth | undefined,
-  onData: (fresh: ConnectionHealth) => void,
-) {
+function useRefreshFromMeta(health: ConnectionHealth | undefined, onData: (fresh: ConnectionHealth) => void) {
   const toast = useToast();
   const [refreshing, setRefreshing] = useState(false);
   const alive = useRef(true);

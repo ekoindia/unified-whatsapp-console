@@ -16,9 +16,7 @@ function totp(base32Secret: string, stepOffset = 0): string {
   for (const char of base32Secret.replace(/=+$/, "").toUpperCase()) {
     bits += alphabet.indexOf(char).toString(2).padStart(5, "0");
   }
-  const bytes = Buffer.from(
-    (bits.match(/.{8}/g) ?? []).map((b) => parseInt(b, 2)),
-  );
+  const bytes = Buffer.from((bits.match(/.{8}/g) ?? []).map((b) => parseInt(b, 2)));
   const counter = Buffer.alloc(8);
   counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 1000 / 30) + stepOffset));
   const digest = createHmac("sha1", bytes).update(counter).digest();
@@ -76,13 +74,17 @@ test.describe("two-step verification", () => {
     const recoveryCodes = (await codesRegion.locator("li").allInnerTexts()).map((c) => c.trim());
     expect(recoveryCodes).toHaveLength(10);
     await page.getByRole("button", { name: "I've saved them" }).click();
-    await expect(page.getByText("9 unused recovery codes remaining").or(page.getByText("10 unused recovery codes remaining"))).toBeVisible();
+    await expect(
+      page
+        .getByText("9 unused recovery codes remaining")
+        .or(page.getByText("10 unused recovery codes remaining")),
+    ).toBeVisible();
 
     // --- sign out; password alone must not be enough ------------------------
     await signOut(page);
     await page.getByLabel("Email address").fill(email);
     await page.getByRole("textbox", { name: /password/i }).fill(PASSWORD);
-  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+    await page.getByRole("button", { name: "Sign in", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Two-step verification" })).toBeVisible();
     await expect(page).toHaveURL(/\/login/);
 

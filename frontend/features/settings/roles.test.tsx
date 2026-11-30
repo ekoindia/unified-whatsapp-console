@@ -18,8 +18,24 @@ vi.mock("@/services/roles", () => ({
 }));
 
 const ROLES = [
-  { id: "r1", key: "owner", name: "Organization Owner", description: "", is_system: true, permissions: ["billing.manage", "contacts.view"], created_at: "2026-01-01T00:00:00Z" },
-  { id: "r2", key: "billing-clerk", name: "Billing Clerk", description: "Views costs only", is_system: false, permissions: ["billing.view"], created_at: "2026-01-02T00:00:00Z" },
+  {
+    id: "r1",
+    key: "owner",
+    name: "Organization Owner",
+    description: "",
+    is_system: true,
+    permissions: ["billing.manage", "contacts.view"],
+    created_at: "2026-01-01T00:00:00Z",
+  },
+  {
+    id: "r2",
+    key: "billing-clerk",
+    name: "Billing Clerk",
+    description: "Views costs only",
+    is_system: false,
+    permissions: ["billing.view"],
+    created_at: "2026-01-02T00:00:00Z",
+  },
 ];
 const CATALOGUE = [
   { code: "billing.view", description: "View usage costs and billing" },
@@ -42,7 +58,15 @@ describe("Roles", () => {
   it("creates a role with the selected permissions", async () => {
     list.mockResolvedValueOnce(ROLES).mockResolvedValueOnce([
       ...ROLES,
-      { id: "r3", key: "support", name: "Support", description: "", is_system: false, permissions: ["contacts.view"], created_at: "2026-01-03T00:00:00Z" },
+      {
+        id: "r3",
+        key: "support",
+        name: "Support",
+        description: "",
+        is_system: false,
+        permissions: ["contacts.view"],
+        created_at: "2026-01-03T00:00:00Z",
+      },
     ]);
     permissions.mockResolvedValue(CATALOGUE);
     create.mockResolvedValueOnce({ id: "r3", key: "support" });

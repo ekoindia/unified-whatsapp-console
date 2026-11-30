@@ -298,7 +298,10 @@ class EmbeddedSignupCompleteView(OrganizationScopedMixin, APIView):
         data = payload.validated_data
         business = get_business_for_membership(self.membership, data["business_id"])
         signup_state.consume_state(
-            state=data["state"], user=request.user, organization=self.organization, business=business
+            state=data["state"],
+            user=request.user,
+            organization=self.organization,
+            business=business,
         )
         # Not wrapped in a transaction: this calls Meta twice (code exchange,
         # phone registration) around the DB writes, and provider calls never

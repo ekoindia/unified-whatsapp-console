@@ -15,9 +15,17 @@ import { ApiError } from "@/lib/api/errors";
 import type { OrgRoleKey, ProvisionedOrganization } from "@/types/api";
 
 const ROLES: { value: OrgRoleKey; label: string; description: string }[] = [
-  { value: "owner", label: "Owner", description: "Full control of their own organization, including billing and roles." },
+  {
+    value: "owner",
+    label: "Owner",
+    description: "Full control of their own organization, including billing and roles.",
+  },
   { value: "admin", label: "Admin", description: "Full operational control except billing management." },
-  { value: "manager", label: "Manager", description: "Runs messaging operations: templates, campaigns, assignment." },
+  {
+    value: "manager",
+    label: "Manager",
+    description: "Runs messaging operations: templates, campaigns, assignment.",
+  },
   { value: "agent", label: "Agent", description: "Handles conversations and replies to customers." },
   { value: "viewer", label: "Viewer", description: "Read-only access to operational data." },
 ];
@@ -39,7 +47,13 @@ function CopyField({ label, value }: { label: string; value: string }) {
       <Label>{label}</Label>
       <div className="flex gap-2">
         <Input readOnly value={value} className="font-mono text-xs" onFocus={(e) => e.target.select()} />
-        <Button type="button" variant="outline" size="icon" aria-label={`Copy ${label}`} onClick={() => void copy()}>
+        <Button
+          type="button"
+          variant="outline"
+          size="icon"
+          aria-label={`Copy ${label}`}
+          onClick={() => void copy()}
+        >
           {copied ? <CheckIcon aria-hidden className="text-success" /> : <CopyIcon aria-hidden />}
         </Button>
       </div>
@@ -162,9 +176,8 @@ export function OrganizationCreate({ onBack, onCreated }: { onBack: () => void; 
             <p className="text-caption">{ROLES.find((r) => r.value === roleKey)?.description}</p>
             {roleKey !== "owner" ? (
               <p className="text-caption text-warning">
-                A non-owner starting role means this person cannot invite teammates or manage roles
-                themselves (missing members.manage / roles.manage) — only give this if that&rsquo;s
-                intentional.
+                A non-owner starting role means this person cannot invite teammates or manage roles themselves
+                (missing members.manage / roles.manage) — only give this if that&rsquo;s intentional.
               </p>
             ) : null}
           </div>

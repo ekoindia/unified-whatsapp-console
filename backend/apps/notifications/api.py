@@ -46,9 +46,11 @@ class NotificationUnreadCountView(OrganizationScopedMixin, APIView):
     required_permissions = {"get": "notifications.view"}
 
     def get(self, request: Request) -> Response:
-        count = Notification.objects.for_organization(self.organization).filter(
-            recipient=self.membership, read_at__isnull=True
-        ).count()
+        count = (
+            Notification.objects.for_organization(self.organization)
+            .filter(recipient=self.membership, read_at__isnull=True)
+            .count()
+        )
         return Response({"unread_count": count})
 
 

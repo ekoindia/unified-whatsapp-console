@@ -119,7 +119,12 @@ export async function apiUpload<T>(path: string, form: FormData): Promise<T> {
   if (activeBusinessId) headers["X-Business-ID"] = activeBusinessId;
   let response: Response;
   try {
-    response = await fetch(withBasePath(path), { method: "POST", headers, body: form, credentials: "same-origin" });
+    response = await fetch(withBasePath(path), {
+      method: "POST",
+      headers,
+      body: form,
+      credentials: "same-origin",
+    });
   } catch {
     throw new ApiError(0, "NETWORK_ERROR", "The server could not be reached.");
   }

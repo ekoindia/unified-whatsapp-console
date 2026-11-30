@@ -81,8 +81,7 @@ def callback_url() -> str:
 def _is_public(url: str) -> bool:
     lowered = url.lower()
     return lowered.startswith("https://") and not any(
-        host in lowered
-        for host in ("localhost", "127.0.0.1", "0.0.0.0", ".local")  # noqa: S104
+        host in lowered for host in ("localhost", "127.0.0.1", "0.0.0.0", ".local")  # noqa: S104
     )
 
 
@@ -246,9 +245,11 @@ def _numbers(accounts: list[WhatsAppBusinessAccount], numbers: list[WhatsAppPhon
             "numbers",
             title,
             "pending",
-            "Meta reports no phone number on this account yet."
-            if synced
-            else "The numbers have not been loaded from Meta yet.",
+            (
+                "Meta reports no phone number on this account yet."
+                if synced
+                else "The numbers have not been loaded from Meta yet."
+            ),
             "Add a number in WhatsApp Manager, then refresh." if synced else "Refresh from Meta.",
             "meta" if synced else "console",
             "refresh",
@@ -430,13 +431,17 @@ def _templates(accounts: list[WhatsAppBusinessAccount], approved: int) -> Step:
         "templates",
         title,
         "pending",
-        "No approved template yet. WhatsApp only lets you start a conversation with an "
-        "approved template."
-        if synced
-        else "Templates have not been loaded from Meta yet.",
-        "Create a template on the Templates page and wait for Meta's approval."
-        if synced
-        else "Refresh from Meta.",
+        (
+            "No approved template yet. WhatsApp only lets you start a conversation with an "
+            "approved template."
+            if synced
+            else "Templates have not been loaded from Meta yet."
+        ),
+        (
+            "Create a template on the Templates page and wait for Meta's approval."
+            if synced
+            else "Refresh from Meta."
+        ),
         "console",
         evidence=evidence,
     )

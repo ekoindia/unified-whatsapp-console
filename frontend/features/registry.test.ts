@@ -38,7 +38,10 @@ describe("visibleSections", () => {
 
   it("mode never grants anything: no permission means no entry in either mode", () => {
     for (const mode of ["simple", "advanced"] as const) {
-      expect(visibleSections(mode, only("conversations.view")).map((s) => s.href)).toEqual(["/inbox", "/failed-messages"]);
+      expect(visibleSections(mode, only("conversations.view")).map((s) => s.href)).toEqual([
+        "/inbox",
+        "/failed-messages",
+      ]);
       expect(visibleSections(mode, () => false)).toEqual([]);
     }
   });

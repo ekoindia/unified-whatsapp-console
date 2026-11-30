@@ -70,19 +70,32 @@ function status(over: Record<string, unknown> = {}) {
     summary: "Next: a test message that really arrives.",
     next_step: "test_message",
     steps: [
-      step("connection", { state: "verified", evidence: { accounts: 1, last_verified_at: "2026-10-12T09:00:00Z" } }),
+      step("connection", {
+        state: "verified",
+        evidence: { accounts: 1, last_verified_at: "2026-10-12T09:00:00Z" },
+      }),
       step("numbers", { state: "verified" }),
       step("webhook_subscription", { state: "verified" }),
       step("webhook_delivery", { state: "pending", detail: "No update from Meta has arrived yet." }),
       step("templates", { state: "verified" }),
-      step("test_message", { state: "pending", action: "test_message", detail: "No test message has been sent yet." }),
+      step("test_message", {
+        state: "pending",
+        action: "test_message",
+        detail: "No test message has been sent yet.",
+      }),
     ],
     server: step("webhook_server", { state: "verified" }),
     capabilities: {
       embedded_signup: { state: "verified", detail: "ok" },
-      callback_check: { state: "unsupported", detail: "This console cannot read the callback URL saved in your Meta app." },
+      callback_check: {
+        state: "unsupported",
+        detail: "This console cannot read the callback URL saved in your Meta app.",
+      },
     },
-    webhook: { callback_url: "https://console.example.com/webhooks/v1/meta/whatsapp/", verify_token_configured: true },
+    webhook: {
+      callback_url: "https://console.example.com/webhooks/v1/meta/whatsapp/",
+      verify_token_configured: true,
+    },
     accounts: [{ id: "a1", name: "WABA", business_id: "b1", connection_state: "connected" }],
     numbers: [NUMBER],
     ...over,
@@ -149,16 +162,33 @@ describe("SetupView", () => {
       status({
         overall: "blocked",
         steps: [
-          step("connection", { state: "failed", detail: "Meta could not verify the connection: The access token has expired.", next_step: "Try again.", fix_in: "console", action: "refresh" }),
+          step("connection", {
+            state: "failed",
+            detail: "Meta could not verify the connection: The access token has expired.",
+            next_step: "Try again.",
+            fix_in: "console",
+            action: "refresh",
+          }),
           step("numbers", { state: "unknown", detail: "Numbers are listed after the account is connected." }),
-          step("webhook_subscription", { state: "failed", fix_in: "administrator", next_step: "An administrator must subscribe the app." }),
+          step("webhook_subscription", {
+            state: "failed",
+            fix_in: "administrator",
+            next_step: "An administrator must subscribe the app.",
+          }),
           step("webhook_delivery", { state: "unknown" }),
           step("templates", { state: "unknown" }),
           step("test_message", { state: "pending", detail: "Finish the steps above first." }),
         ],
-        server: step("webhook_server", { state: "failed", detail: "This server is missing the verify token.", fix_in: "administrator" }),
+        server: step("webhook_server", {
+          state: "failed",
+          detail: "This server is missing the verify token.",
+          fix_in: "administrator",
+        }),
         capabilities: {
-          embedded_signup: { state: "unsupported", detail: "Meta's guided sign-up is not configured on this server." },
+          embedded_signup: {
+            state: "unsupported",
+            detail: "Meta's guided sign-up is not configured on this server.",
+          },
           callback_check: { state: "unsupported", detail: "This console cannot read the callback URL." },
         },
       }),
@@ -177,7 +207,10 @@ describe("SetupView", () => {
 
   it("offers the connect button only when it is supported and the person may manage numbers", async () => {
     setup.mockResolvedValue(
-      status({ next_step: "connection", steps: [step("connection", { state: "pending" }), ...status().steps.slice(1)] }),
+      status({
+        next_step: "connection",
+        steps: [step("connection", { state: "pending" }), ...status().steps.slice(1)],
+      }),
     );
     renderView();
     expect(await screen.findByRole("button", { name: "Connect WhatsApp" })).toBeInTheDocument();
@@ -186,7 +219,10 @@ describe("SetupView", () => {
   it("without numbers.manage it explains instead of showing a dead button", async () => {
     permissions.delete("numbers.manage");
     setup.mockResolvedValue(
-      status({ next_step: "connection", steps: [step("connection", { state: "pending" }), ...status().steps.slice(1)] }),
+      status({
+        next_step: "connection",
+        steps: [step("connection", { state: "pending" }), ...status().steps.slice(1)],
+      }),
     );
     renderView();
     expect(await screen.findByText(/Only someone who can manage WhatsApp numbers/)).toBeInTheDocument();
@@ -197,7 +233,10 @@ describe("SetupView", () => {
     setup.mockResolvedValue(
       status({
         steps: [
-          step("connection", { state: "verified", evidence: { accounts: 2, last_verified_at: "2026-10-12T09:00:00Z" } }),
+          step("connection", {
+            state: "verified",
+            evidence: { accounts: 2, last_verified_at: "2026-10-12T09:00:00Z" },
+          }),
           ...status().steps.slice(1),
         ],
       }),
@@ -219,7 +258,10 @@ describe("SetupView", () => {
     setup.mockResolvedValue(
       status({
         steps: [
-          step("connection", { state: "verified", evidence: { accounts: 1, last_verified_at: "2026-10-12T10:05:00Z" } }),
+          step("connection", {
+            state: "verified",
+            evidence: { accounts: 1, last_verified_at: "2026-10-12T10:05:00Z" },
+          }),
           ...status().steps.slice(1),
         ],
       }),
@@ -241,7 +283,9 @@ describe("SetupView", () => {
     await act(async () => {
       await vi.advanceTimersByTimeAsync(26000);
     });
-    await waitFor(() => expect(toast.info).toHaveBeenCalledWith("Still waiting for Meta", expect.any(String)));
+    await waitFor(() =>
+      expect(toast.info).toHaveBeenCalledWith("Still waiting for Meta", expect.any(String)),
+    );
     expect(toast.success).not.toHaveBeenCalled();
   });
 });
@@ -302,7 +346,9 @@ describe("test message: preview, approval gate, truthful progress", () => {
       ...PREVIEW,
       can_send: false,
       approval: null,
-      blockers: [{ code: "consent_required", message: "Confirm that this person agreed to receive a test message." }],
+      blockers: [
+        { code: "consent_required", message: "Confirm that this person agreed to receive a test message." },
+      ],
     });
     renderView();
     const form = await screen.findByRole("form", { name: "Test message" });
@@ -376,12 +422,17 @@ describe("test message: preview, approval gate, truthful progress", () => {
     fireEvent.click(within(view).getByRole("button", { name: "Send test message" }));
     expect(await screen.findByText("Failed")).toBeInTheDocument();
     expect(screen.getByText(/The number may not be on WhatsApp/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /See why it failed/ })).toHaveAttribute("href", "/failed-messages");
+    expect(screen.getByRole("link", { name: /See why it failed/ })).toHaveAttribute(
+      "href",
+      "/failed-messages",
+    );
     expect(screen.queryByText("Delivered")).not.toBeInTheDocument();
   });
 
   it("a refused send (approval expired) shows the server's reason and sends nothing more", async () => {
-    sendTest.mockRejectedValue(new ApiError(409, "TEST_APPROVAL_INVALID", "This approval is no longer valid."));
+    sendTest.mockRejectedValue(
+      new ApiError(409, "TEST_APPROVAL_INVALID", "This approval is no longer valid."),
+    );
     const view = await openPreview();
     fireEvent.click(within(view).getByLabelText(/I approve sending exactly this message/));
     fireEvent.click(within(view).getByRole("button", { name: "Send test message" }));

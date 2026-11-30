@@ -62,8 +62,8 @@ export function GuidancePanel({
                 rel="noopener noreferrer"
                 className="text-primary inline-flex items-center gap-1 text-sm font-medium hover:underline"
               >
-                {link.label} <ExternalLinkIcon aria-hidden className="size-3.5" />
-                {" "}<span className="sr-only">(opens in a new tab)</span>
+                {link.label} <ExternalLinkIcon aria-hidden className="size-3.5" />{" "}
+                <span className="sr-only">(opens in a new tab)</span>
               </a>
             </li>
           ))}

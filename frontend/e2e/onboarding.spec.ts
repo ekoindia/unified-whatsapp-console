@@ -15,7 +15,9 @@ test("a new owner follows the guided workspace setup", async ({ page }) => {
 
   await expect(page.getByRole("heading", { name: /Let's send your first WhatsApp message/ })).toBeVisible();
   await expect(page.getByText("WELCOME · STEP 1 OF 3")).toBeVisible();
-  await expect(page.getByRole("complementary", { name: "What happens next" }).getByText("Connect WhatsApp")).toBeVisible();
+  await expect(
+    page.getByRole("complementary", { name: "What happens next" }).getByText("Connect WhatsApp"),
+  ).toBeVisible();
 
   const businessName = unique("Kiosk");
   await page.getByLabel("What should we call this business?").fill(businessName);

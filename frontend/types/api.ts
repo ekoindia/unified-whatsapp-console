@@ -897,12 +897,7 @@ export interface SavedAudience {
 }
 
 export type ExportKind =
-  | "campaign_recipients"
-  | "campaign_summary"
-  | "messages"
-  | "costs"
-  | "analytics_daily"
-  | "contacts";
+  "campaign_recipients" | "campaign_summary" | "messages" | "costs" | "analytics_daily" | "contacts";
 
 export interface ExportJob {
   id: UUID;
@@ -1237,14 +1232,7 @@ export interface StudioOptions {
 }
 
 export type TemplateState =
-  | "draft"
-  | "submitted"
-  | "pending"
-  | "approved"
-  | "rejected"
-  | "paused"
-  | "disabled"
-  | "unknown";
+  "draft" | "submitted" | "pending" | "approved" | "rejected" | "paused" | "disabled" | "unknown";
 
 export interface TemplateGuidance {
   state: TemplateState;

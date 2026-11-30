@@ -105,7 +105,11 @@ describe("parseCommand", () => {
     ]) {
       expect(parseCommand(input).intent).toBe("template_studio");
     }
-    for (const input of ["delete the template order_shipped", "edit template welcome", "approve my template"]) {
+    for (const input of [
+      "delete the template order_shipped",
+      "edit template welcome",
+      "approve my template",
+    ]) {
       expect(parseCommand(input).intent).not.toBe("template_studio");
     }
   });

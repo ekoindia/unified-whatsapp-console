@@ -62,8 +62,10 @@ export function Notifications() {
 
   function markRead(notification: Notification) {
     if (notification.read_at) return;
-    setItems((prev) =>
-      prev?.map((n) => (n.id === notification.id ? { ...n, read_at: new Date().toISOString() } : n)) ?? prev,
+    setItems(
+      (prev) =>
+        prev?.map((n) => (n.id === notification.id ? { ...n, read_at: new Date().toISOString() } : n)) ??
+        prev,
     );
     setUnread((n) => Math.max(0, n - 1));
     notificationService.markRead(notification.id).catch(() => undefined);

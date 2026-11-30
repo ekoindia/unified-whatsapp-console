@@ -36,8 +36,8 @@ export function ForgotPasswordForm() {
   if (sent) {
     return (
       <p className="text-supporting">
-        If an account exists for <span className="font-medium">{email}</span>, a reset link is on its
-        way. It works once and expires soon.
+        If an account exists for <span className="font-medium">{email}</span>, a reset link is on its way. It
+        works once and expires soon.
       </p>
     );
   }
