@@ -87,6 +87,8 @@ jobs:
           DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
           DJANGO_CSRF_TRUSTED_ORIGINS=http://localhost:8080
           META_APP_SECRET=ci-test-secret
+          META_APP_ID=ci-test-app-id
+          META_EMBEDDED_SIGNUP_CONFIG_ID=ci-test-config-id
           META_WEBHOOK_VERIFY_TOKEN=ci-test-verify-token
           # Real auth-scoped traffic here is this job's own E2E suite (up to
           # ~15 register/login calls across 7 tests in under a minute) —
@@ -136,11 +138,21 @@ jobs:
       - name: Show recent logs on failure
         if: failure()
         run: docker compose logs --tail=300
+      - name: Show Playwright failure context
+        if: failure()
+        run: |
+          for file in frontend/test-results/*/error-context.md; do
+            [ -f "$file" ] || continue
+            echo "--- $file ---"
+            cat "$file"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: playwright-report
-          path: frontend/playwright-report/
+          path: |
+            frontend/playwright-report/
+            frontend/test-results/
           retention-days: 7
       - name: Tear down the stack
         if: always()
