@@ -11,6 +11,8 @@ x-backend: &backend
     dockerfile: infrastructure/docker/backend/Dockerfile
     target: development
   env_file: .env
+  environment:
+    MEDIA_ROOT: /tmp/whatsapp-media
   volumes:
     - ./backend:/app
   depends_on:
@@ -97,6 +99,10 @@ services:
     <<: *backend
     environment:
       RUN_MIGRATIONS: "true"
+      MEDIA_ROOT: /tmp/whatsapp-media
+    volumes:
+      - ./backend:/app
+      - media-data:/tmp/whatsapp-media
     expose:
       - "8000"
     healthcheck:
@@ -109,6 +115,9 @@ services:
   worker:
     <<: *backend
     command: ["celery", "-A", "config", "worker", "--loglevel=INFO", "-Q", "webhooks,outbound,media,campaigns,sync,analytics,default", "--concurrency=4"]
+    volumes:
+      - ./backend:/app
+      - media-data:/tmp/whatsapp-media
     depends_on:
       backend:
         condition: service_healthy
@@ -178,5 +187,6 @@ volumes:
   postgres-data:
   postgres-backups:
   redis-data:
+  media-data:
   frontend-node-modules:
   frontend-next-cache:

@@ -35,7 +35,9 @@ test.describe("whatsapp setup with nothing connected", () => {
       .click();
     await expect(page).toHaveURL(/\/setup/);
     await expect(
-      page.getByRole("main").getByRole("heading", { name: "Connect your WhatsApp", exact: true }),
+      page
+        .getByRole("main")
+        .getByRole("heading", { name: "Connect WhatsApp and send your first message", exact: true }),
     ).toBeVisible();
     await expect(page.getByText(/checks complete/)).toBeVisible();
     await expect(
