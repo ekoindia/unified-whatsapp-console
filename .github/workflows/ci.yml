@@ -79,6 +79,10 @@ jobs:
           POSTGRES_USER=whatsapp_platform
           POSTGRES_PASSWORD=ci-only-not-a-real-secret
           DATABASE_URL=postgres://whatsapp_platform:ci-only-not-a-real-secret@postgres:5432/whatsapp_platform
+          REDIS_CACHE_URL=redis://redis:6379/0
+          CELERY_BROKER_URL=redis://redis:6379/1
+          CHANNELS_REDIS_URL=redis://redis:6379/2
+          RATE_LIMIT_REDIS_URL=redis://redis:6379/3
           DJANGO_SECRET_KEY=ci-only-not-a-real-secret-ci-only-not-a-real-secret
           DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1
           DJANGO_CSRF_TRUSTED_ORIGINS=http://localhost:8080
