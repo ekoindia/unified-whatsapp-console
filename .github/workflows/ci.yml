@@ -91,6 +91,15 @@ jobs:
           EOF
           FIELD_ENCRYPTION_KEY="$(python3 -c 'import base64, os; print(base64.urlsafe_b64encode(os.urandom(32)).decode())')"
           printf 'FIELD_ENCRYPTION_KEYS=%s\n' "$FIELD_ENCRYPTION_KEY" >> .env
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - working-directory: frontend
+        run: npm ci
+      - working-directory: frontend
+        run: npx playwright install --with-deps chromium
       - name: Start the stack
         run: docker compose up -d --build
       - name: Wait for nginx to serve the app
@@ -103,15 +112,6 @@ jobs:
           docker compose ps
           docker compose logs --tail=200
           exit 1
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: frontend/package-lock.json
-      - working-directory: frontend
-        run: npm ci
-      - working-directory: frontend
-        run: npx playwright install --with-deps chromium
       - working-directory: frontend
         run: npm run test:e2e
         env:
