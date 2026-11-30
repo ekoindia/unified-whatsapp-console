@@ -1,0 +1,58 @@
+# Secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.cache/
+.coverage
+htmlcov/
+*.egg-info/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Runtime data
+backend/staticfiles/
+backend/media/
+backend/celerybeat-schedule*
+*.log
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Confidential / operator-only notes and pricing policy: keep local, never commit.
+# (This only affects files that are NOT yet tracked: real values belong in .env.)
+docs/private/
+**/*.private.*
+**/*.confidential.*
+backend/**/pricing_policy*
+
+## Local secrets and private runtime data
+.env
+.env.*
+!.env.example
+!.env.template
+**/secrets/**
+**/*service-account*.json
+**/*credentials*.json
+*.sqlite
+*.sqlite3
+*.db
+*.log
