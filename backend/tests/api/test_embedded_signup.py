@@ -58,7 +58,7 @@ def test_completes_signup_and_runs_the_connection_pipeline(
     owner_api: Any, organization: Any, fake_graph: FakeGraph
 ) -> None:
     _connect_routes(fake_graph, waba="4242424242")
-    fake_graph.on("GET", "/oauth/access_token", {"access_token": "fake-token"})
+    fake_graph.on("GET", "/oauth/access_token", {"access_token": "test-access-token-not-real"})
     fake_graph.on("POST", "/5550001112/register", {"success": True})
     kiosk = factories.make_business(organization, "Kiosk")
 
@@ -84,7 +84,7 @@ def test_completes_signup_and_runs_the_connection_pipeline(
 
     credential = account.credential
     assert credential.encrypted_secret  # stored encrypted, never in a plain column
-    assert credential.resolve_secret() == "fake-token"
+    assert credential.resolve_secret() == "test-access-token-not-real"
 
     exchange_call = next(c for c in fake_graph.calls if c.url.path.endswith("/oauth/access_token"))
     assert dict(exchange_call.url.params) == {
@@ -93,7 +93,7 @@ def test_completes_signup_and_runs_the_connection_pipeline(
         "code": "AQD_shortlived_code",
     }
     register_call = next(c for c in fake_graph.calls if c.url.path.endswith("/5550001112/register"))
-    assert register_call.headers["Authorization"] == "Bearer fake-token"
+    assert register_call.headers["Authorization"] == "Bearer test-access-token-not-real"
 
     logged = set(AuditLog.objects.values_list("action", flat=True))
     assert {"whatsapp.embedded_signup_completed", "whatsapp.phone_number_connected"} <= logged
@@ -132,7 +132,7 @@ def test_phone_registration_failure_does_not_block_the_connection(
     from another integration) — Embedded Signup must still leave the WABA
     connected, since sync can still pick the number up."""
     _connect_routes(fake_graph, waba="4242424242")
-    fake_graph.on("GET", "/oauth/access_token", {"access_token": "fake-token"})
+    fake_graph.on("GET", "/oauth/access_token", {"access_token": "test-access-token-not-real"})
     fake_graph.on(
         "POST",
         "/5550001112/register",
