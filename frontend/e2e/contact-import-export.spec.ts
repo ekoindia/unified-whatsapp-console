@@ -33,7 +33,7 @@ test("importing a CSV creates a contact, which is then visible and exportable", 
     buffer: Buffer.from(csv),
   });
   await page.getByRole("button", { name: "Upload" }).click();
-  await expect(page.getByText(/1 created/)).toBeVisible({ timeout: 10000 });
+  await expect(page.getByText(/1 created/)).toBeVisible({ timeout: 30000 });
 
   // The list only reloads on completion via the button's own callback, but
   // reloading the page is the most robust way to confirm it actually

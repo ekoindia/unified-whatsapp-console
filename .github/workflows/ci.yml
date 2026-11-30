@@ -116,6 +116,19 @@ jobs:
           docker compose ps
           docker compose logs --tail=200
           exit 1
+      - name: Wait for the background worker
+        run: |
+          worker_id="$(docker compose ps -q worker)"
+          for i in $(seq 1 60); do
+            if [ -n "$worker_id" ] && [ "$(docker inspect --format '{{.State.Health.Status}}' "$worker_id" 2>/dev/null)" = "healthy" ]; then
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Background worker did not become healthy in time" >&2
+          docker compose ps
+          docker compose logs --tail=200 worker
+          exit 1
       - working-directory: frontend
         run: npm run test:e2e
         env:
